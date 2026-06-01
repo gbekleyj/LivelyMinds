@@ -1,0 +1,3815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lively Minds-Performance Management & Development Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════
+   LIVELY MINDS BRAND TOKENS
+   Palette: sunshine yellow, warm coral, teal, deep navy
+   Typography: Nunito (rounded, approachable, optimistic)
+════════════════════════════════════════════════════════ */
+:root {
+  /* Brand colours */
+  --lm-yellow:      #e83080;
+  --lm-yellow-dark: #002656;
+  --lm-yellow-pale: #07b5dd;
+  --lm-coral:       #ffd700;
+  --lm-coral-dark:  #2a9e4a;
+  --lm-coral-pale:  #FEE9E2;
+  --lm-teal:        #3BBFAD;
+  --lm-teal-dark:   #2A9E8D;
+  --lm-teal-pale:   #DFF6F3;
+  --lm-navy:        #002656;
+  --lm-navy-mid:    #2E3F6F;
+  --lm-navy-light:  #4A5D8A;
+  --lm-mint:        #72D2A0;
+  --lm-purple:      #9B6DD6;
+
+  /* Neutrals */
+  --white:          #FFFFFF;
+  --off-white:      #FAFAF7;
+  --warm-grey-1:    #F4F2EE;
+  --warm-grey-2:    #E8E4DC;
+  --warm-grey-3:    #C8C4BC;
+  --ink:            #1E2D5A;
+  --ink-mid:        #4A5270;
+  --ink-light:      #7A7D90;
+
+  /* Shadows */
+  --shadow-xs:  0 1px 3px rgba(30,45,90,0.07);
+  --shadow-sm:  0 2px 8px rgba(30,45,90,0.09);
+  --shadow-md:  0 4px 20px rgba(30,45,90,0.12);
+  --shadow-lg:  0 8px 40px rgba(30,45,90,0.16);
+  --shadow-xl:  0 16px 60px rgba(30,45,90,0.20);
+
+  /* Radii */
+  --r-sm:   6px;
+  --r-md:   12px;
+  --r-lg:   20px;
+  --r-xl:   28px;
+  --r-full: 999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.65;
+}
+
+/* ── BRAND PATTERN ── */
+.lm-pattern {
+  background-image:
+    radial-gradient(circle, var(--lm-yellow) 2px, transparent 2px),
+    radial-gradient(circle, var(--lm-teal) 1.5px, transparent 1.5px),
+    radial-gradient(circle, var(--lm-coral) 1px, transparent 1px);
+  background-size: 40px 40px, 60px 60px, 24px 24px;
+  background-position: 0 0, 20px 20px, 10px 10px;
+  opacity: 0.18;
+}
+
+/* ── APP SHELL ── */
+.app-shell {
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  grid-template-rows: 64px 1fr;
+  min-height: 100vh;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  grid-column: 1 / -1;
+  background: var(--lm-navy);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 16px rgba(30,45,90,0.3);
+}
+
+.topbar-logo {
+  display: flex; align-items: center; gap: 10px;
+}
+.lm-logo-mark {
+  width: 38px; height: 38px;
+  position: relative;
+}
+.lm-logo-mark img { width: 150px; height: 38px; }
+.topbar-brand-text {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  line-height: 1.5;
+  margin-left: 120px; /* ← adjust this value to taste */
+}
+.topbar-brand-text span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.04em;
+}
+.topbar-divider {
+  width: 1px; height: 28px;
+  background: rgba(255,255,255,0.15);
+  margin: 0 4px;
+}
+.topbar-pills {
+  display: flex; gap: 6px;
+}
+.topbar-pill {
+  padding: 4px 12px;
+  border-radius: var(--r-full);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+}
+.topbar-pill.active {
+  background: var(--lm-yellow);
+  color: var(--lm-navy);
+  border-color: transparent;
+}
+.topbar-right {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 12px;
+}
+.topbar-notif {
+  width: 36px; height: 36px;
+  border-radius: var(--r-full);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #fff; font-size: 1rem;
+  position: relative; transition: background 0.15s;
+}
+.topbar-notif:hover { background: rgba(255,255,255,0.18); }
+.notif-dot {
+  position: absolute; top: 5px; right: 5px;
+  width: 8px; height: 8px;
+  background: var(--lm-coral);
+  border-radius: 50%;
+  border: 2px solid var(--lm-navy);
+}
+.topbar-avatar {
+  width: 36px; height: 36px;
+  border-radius: var(--r-full);
+  background: linear-gradient(135deg, var(--lm-yellow), var(--lm-coral));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem; font-weight: 800;
+  color: var(--lm-navy);
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.3);
+}
+.topbar-username {
+  font-size: 0.8rem; color: rgba(255,255,255,0.75);
+  font-weight: 600;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  background: var(--white);
+  border-right: 1px solid var(--warm-grey-2);
+  overflow-y: auto;
+  padding: 16px 0 24px;
+  position: relative;
+}
+.sidebar::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 160px;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--lm-yellow-pale) 0%, transparent 100%);
+}
+.sidebar-section {
+  margin-top: 8px;
+}
+.sidebar-section-label {
+  padding: 6px 18px 4px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-light);
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 18px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-mid);
+  border-radius: 0;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+  user-select: none;
+  position: relative;
+}
+.nav-item:hover { background: var(--warm-grey-1); color: var(--ink); }
+.nav-item.active {
+  background: linear-gradient(90deg, var(--lm-yellow-pale), transparent);
+  border-left-color: var(--lm-yellow-dark);
+  color: var(--lm-navy);
+}
+.nav-icon {
+  width: 28px; height: 28px;
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  background: var(--warm-grey-1);
+  transition: background 0.15s;
+}
+.nav-item.active .nav-icon { background: var(--lm-yellow); }
+.nav-item:hover .nav-icon { background: var(--warm-grey-2); }
+.nav-badge {
+  margin-left: auto;
+  background: var(--lm-coral);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.65rem; font-weight: 800;
+  padding: 1px 7px; border-radius: var(--r-full);
+  min-width: 20px; text-align: center;
+}
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  overflow-y: auto;
+  padding: 32px 36px;
+  background: var(--off-white);
+}
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── PAGE HEADERS ── */
+.page-header {
+  margin-bottom: 28px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.page-header-text h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2rem; font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 5px;
+  color: var(--lm-navy);
+}
+.page-header-text p { color: var(--ink-light); font-size: 0.88rem; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--warm-grey-2);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 20px;
+}
+.card-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem; font-weight: 800;
+  color: var(--lm-navy);
+  margin-bottom: 3px;
+}
+.card-subtitle { font-size: 0.78rem; color: var(--ink-light); margin-bottom: 14px; }
+
+/* ── HERO STATS ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  border-radius: var(--r-lg);
+  padding: 22px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; right: -20px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+}
+.stat-card.yellow { background: linear-gradient(135deg, var(--lm-yellow), #FBCF4A); color: var(--lm-navy); }
+.stat-card.coral  { background: linear-gradient(135deg, var(--lm-coral), #F87D58); color: #fff; }
+.stat-card.teal   { background: linear-gradient(135deg, var(--lm-teal), #5CCEBF); color: #fff; }
+.stat-card.navy   { background: linear-gradient(135deg, var(--lm-navy), var(--lm-navy-mid)); color: #fff; }
+.stat-value {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2.4rem; font-weight: 800;
+  line-height: 1; margin-bottom: 3px;
+}
+.stat-label { font-size: 0.75rem; font-weight: 600; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.06em; }
+.stat-delta { font-size: 0.78rem; margin-top: 8px; opacity: 0.85; font-weight: 600; }
+
+/* ── BADGES / CHIPS ── */
+.badge {
+  display: inline-flex; align-items: center;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 3px 10px; border-radius: var(--r-full);
+  white-space: nowrap;
+}
+.badge-green  { background: var(--lm-teal-pale);  color: var(--lm-teal-dark); }
+.badge-yellow { background: var(--lm-yellow-pale); color: var(--lm-yellow-dark); }
+.badge-coral  { background: var(--lm-coral-pale);  color: var(--lm-coral-dark); }
+.badge-navy   { background: rgba(30,45,90,0.08);   color: var(--lm-navy); }
+.badge-grey   { background: var(--warm-grey-1);    color: var(--ink-light); }
+.badge-purple { background: rgba(155,109,214,0.12); color: var(--lm-purple); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 20px;
+  border-radius: var(--r-full);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.84rem; font-weight: 700;
+  cursor: pointer; border: none;
+  transition: all 0.18s; text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.btn-primary {
+  background: var(--lm-navy);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(30,45,90,0.25);
+}
+.btn-primary:hover { background: var(--lm-navy-mid); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.btn-yellow { background: var(--lm-yellow); color: var(--lm-navy); box-shadow: 0 2px 8px rgba(249,194,52,0.35); }
+.btn-yellow:hover { background: var(--lm-yellow-dark); transform: translateY(-1px); }
+.btn-coral  { background: var(--lm-coral); color: #fff; box-shadow: 0 2px 8px rgba(244,99,58,0.3); }
+.btn-coral:hover { background: var(--lm-coral-dark); transform: translateY(-1px); }
+.btn-teal   { background: var(--lm-teal); color: #fff; }
+.btn-teal:hover { background: var(--lm-teal-dark); transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: var(--lm-navy);
+  border: 2px solid var(--warm-grey-2);
+}
+.btn-outline:hover { border-color: var(--lm-navy); background: var(--warm-grey-1); }
+.btn-ghost { background: transparent; color: var(--ink-mid); padding: 7px 12px; }
+.btn-ghost:hover { background: var(--warm-grey-1); color: var(--ink); }
+.btn-sm { padding: 5px 14px; font-size: 0.78rem; }
+.btn-group { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* ── FORMS ── */
+.form-section { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--warm-grey-2); }
+.form-section:last-child { border-bottom: none; margin-bottom: 0; }
+.form-section-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem; font-weight: 800;
+  color: var(--lm-navy);
+  margin-bottom: 3px;
+  display: flex; align-items: center; gap: 8px;
+}
+.form-section-desc { font-size: 0.8rem; color: var(--ink-light); margin-bottom: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+.form-row.full { grid-template-columns: 1fr; }
+.form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+label { font-size: 0.76rem; font-weight: 700; color: var(--ink-mid); display: block; margin-bottom: 5px; letter-spacing: 0.02em; font-family: 'Nunito', sans-serif; }
+input[type="text"], input[type="date"], input[type="email"], textarea, select {
+  width: 100%; padding: 10px 13px;
+  border: 2px solid var(--warm-grey-2);
+  border-radius: var(--r-md);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.85rem; color: var(--ink);
+  background: var(--white);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--lm-teal);
+  box-shadow: 0 0 0 3px rgba(59,191,173,0.15);
+}
+textarea { resize: vertical; min-height: 80px; }
+
+/* ── TABS ── */
+.tabs {
+  display: flex; gap: 4px;
+  background: var(--warm-grey-1);
+  padding: 4px;
+  border-radius: var(--r-lg);
+  margin-bottom: 20px;
+  width: fit-content;
+}
+.tab-btn {
+  padding: 7px 18px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; border: none;
+  background: transparent;
+  color: var(--ink-light);
+  border-radius: var(--r-md);
+  transition: all 0.15s;
+}
+.tab-btn:hover { color: var(--ink); background: rgba(255,255,255,0.5); }
+.tab-btn.active { background: var(--white); color: var(--lm-navy); box-shadow: var(--shadow-sm); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── GOAL CARDS ── */
+.goal-card {
+  border: 2px solid var(--warm-grey-2);
+  border-radius: var(--r-lg);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background: var(--white);
+}
+.goal-card:hover { box-shadow: var(--shadow-sm); }
+.goal-card.open { border-color: var(--lm-teal); }
+.goal-card-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer; user-select: none;
+  transition: background 0.12s;
+}
+.goal-card-header:hover { background: var(--warm-grey-1); }
+.goal-num {
+  width: 30px; height: 30px; border-radius: var(--r-full);
+  background: var(--lm-navy); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem; font-weight: 800; flex-shrink: 0;
+}
+.goal-card-body { padding: 18px 18px 20px; border-top: 1px solid var(--warm-grey-2); display: none; }
+.goal-card.open .goal-card-body { display: block; }
+.progress-track {
+  height: 8px; background: var(--warm-grey-2); border-radius: var(--r-full);
+  overflow: hidden; margin: 6px 0 4px;
+}
+.progress-fill {
+  height: 100%; border-radius: var(--r-full);
+  background: linear-gradient(90deg, var(--lm-teal), var(--lm-mint));
+  transition: width 0.5s ease;
+}
+input[type=range] { accent-color: var(--lm-teal); }
+
+/* ── 360 FEEDBACK SECTION ── */
+.reviewer-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;
+}
+.reviewer-card {
+  border: 2px solid var(--warm-grey-2);
+  border-radius: var(--r-lg); padding: 14px;
+  text-align: center; cursor: pointer;
+  transition: all 0.18s;
+  position: relative;
+  background: var(--white);
+}
+.reviewer-card:hover { border-color: var(--lm-teal); box-shadow: var(--shadow-sm); }
+.reviewer-card.selected { border-color: var(--lm-teal); background: var(--lm-teal-pale); }
+.reviewer-card.submitted { border-color: var(--lm-mint); background: rgba(114,210,160,0.1); }
+.reviewer-avatar {
+  width: 40px; height: 40px; border-radius: var(--r-full);
+  margin: 0 auto 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem; font-weight: 800;
+  color: #fff;
+}
+.reviewer-name { font-size: 0.82rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.reviewer-role { font-size: 0.72rem; color: var(--ink-light); }
+.reviewer-status {
+  position: absolute; top: 8px; right: 8px;
+  font-size: 0.65rem; font-weight: 700;
+}
+.submitted-tick {
+  position: absolute; top: 8px; right: 8px;
+  width: 18px; height: 18px; border-radius: var(--r-full);
+  background: var(--lm-mint); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+}
+
+.radar-container {
+  width: 100%; max-width: 340px; margin: 0 auto;
+}
+canvas#radarChart { width: 100% !important; }
+
+.comp-row {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 10px;
+}
+.comp-name { width: 180px; font-size: 0.82rem; font-weight: 600; flex-shrink: 0; }
+.comp-bar-wrap { flex: 1; }
+.comp-bar { height: 10px; background: var(--warm-grey-2); border-radius: var(--r-full); overflow: hidden; }
+.comp-fill { height: 100%; border-radius: var(--r-full); transition: width 0.5s ease; }
+.comp-score { width: 32px; text-align: right; font-size: 0.78rem; font-weight: 700; color: var(--ink-mid); }
+
+.rating-stars { display: flex; gap: 4px; }
+.star-btn {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  border: 2px solid var(--warm-grey-2); background: var(--white);
+  font-size: 0.85rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s; color: var(--ink-light);
+  font-family: 'Nunito', sans-serif; font-weight: 700;
+}
+.star-btn:hover { border-color: var(--lm-yellow); background: var(--lm-yellow-pale); color: var(--lm-navy); }
+.star-btn.active { background: var(--lm-yellow); border-color: var(--lm-yellow-dark); color: var(--lm-navy); }
+
+/* ── TEAM TABLE ── */
+.review-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+.review-table th {
+  text-align: left; padding: 10px 14px;
+  background: var(--warm-grey-1);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--ink-light);
+  border-bottom: 2px solid var(--warm-grey-2);
+}
+.review-table td { padding: 11px 14px; border-bottom: 1px solid var(--warm-grey-2); vertical-align: middle; }
+.review-table tr:last-child td { border-bottom: none; }
+.review-table tr:hover td { background: var(--warm-grey-1); }
+.staff-name { font-weight: 700; color: var(--lm-navy); }
+.staff-role { font-size: 0.72rem; color: var(--ink-light); }
+
+/* ── AI ASSIST BAR ── */
+.ai-bar {
+  background: linear-gradient(135deg, var(--lm-navy), var(--lm-navy-mid) 60%, #3A4F80);
+  border-radius: var(--r-lg); padding: 16px 20px;
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+.ai-bar::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(249,194,52,0.15) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+.ai-bar-icon { font-size: 1.6rem; position: relative; }
+.ai-bar-text h4 { font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 800; color: #fff; }
+.ai-bar-text p { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-top: 2px; }
+.ai-bar .btn { margin-left: auto; position: relative; background: var(--lm-yellow); color: var(--lm-navy); }
+
+/* ── PDP TIMELINE ── */
+.pdp-timeline { position: relative; padding-left: 36px; }
+.pdp-timeline::before {
+  content: ''; position: absolute; left: 13px; top: 12px; bottom: 12px;
+  width: 2px; background: var(--warm-grey-2); border-radius: 1px;
+}
+.pdp-milestone { position: relative; margin-bottom: 22px; }
+.pdp-dot {
+  position: absolute; left: -27px; top: 4px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--white); border: 2px solid var(--warm-grey-3);
+  transition: all 0.2s;
+}
+.pdp-milestone.done .pdp-dot { background: var(--lm-mint); border-color: var(--lm-teal-dark); }
+.pdp-milestone.active .pdp-dot { background: var(--lm-yellow); border-color: var(--lm-yellow-dark); box-shadow: 0 0 0 4px var(--lm-yellow-pale); }
+.pdp-date { font-size: 0.72rem; font-weight: 700; color: var(--ink-light); margin-bottom: 1px; text-transform: uppercase; letter-spacing: 0.05em; }
+.pdp-text { font-size: 0.87rem; font-weight: 700; color: var(--lm-navy); }
+.pdp-note { font-size: 0.78rem; color: var(--ink-light); margin-top: 2px; }
+
+/* ── MODALS ── */
+.modal-backdrop {
+  display: none; position: fixed; inset: 0;
+  background: rgba(30,45,90,0.55);
+  z-index: 300;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: var(--r-xl); padding: 32px;
+  max-width: 700px; width: 94%;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow-xl);
+  animation: modalIn 0.22s cubic-bezier(0.34,1.56,0.64,1);
+}
+.modal-wide { max-width: 840px; }
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.93) translateY(-12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.3rem; font-weight: 800;
+  color: var(--lm-navy); margin-bottom: 20px;
+}
+
+/* ── SIGNATURE ── */
+.signature-area { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.signature-box {
+  border: 2px dashed var(--warm-grey-2); border-radius: var(--r-md);
+  padding: 16px; text-align: center;
+  transition: border-color 0.15s;
+}
+.signature-box:hover { border-color: var(--lm-teal); }
+.signature-line { height: 40px; border-bottom: 2px solid var(--warm-grey-3); margin: 10px 0 6px; }
+.signature-label { font-size: 0.73rem; color: var(--ink-light); font-weight: 600; }
+
+/* ── TOAST ── */
+.toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 400; }
+.toast {
+  background: var(--lm-navy); color: #fff;
+  padding: 12px 20px; border-radius: var(--r-lg);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.84rem; font-weight: 600;
+  margin-top: 8px; box-shadow: var(--shadow-lg);
+  animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex; align-items: center; gap: 8px;
+  border-left: 4px solid rgba(255,255,255,0.3);
+}
+.toast.success { background: var(--lm-teal-dark); border-left-color: var(--lm-mint); }
+.toast.error   { background: var(--lm-coral-dark); border-left-color: rgba(255,255,255,0.4); }
+.toast.warning { background: var(--lm-yellow-dark); color: var(--lm-navy); border-left-color: var(--lm-yellow); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(30px) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ── MISC ── */
+.separator { height: 1px; background: var(--warm-grey-2); margin: 18px 0; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.text-muted { color: var(--ink-light); font-size: 0.8rem; }
+.add-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 18px;
+  border: 2px dashed var(--warm-grey-3);
+  border-radius: var(--r-md); cursor: pointer;
+  color: var(--ink-light); font-size: 0.84rem; font-weight: 600;
+  background: none; width: 100%; margin-top: 8px;
+  transition: all 0.15s; font-family: 'Nunito', sans-serif;
+}
+.add-btn:hover { border-color: var(--lm-teal); color: var(--lm-teal-dark); background: var(--lm-teal-pale); }
+
+.dash-grid { display: grid; grid-template-columns: 5fr 3fr; gap: 20px; }
+.activity-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid var(--warm-grey-2);
+  font-size: 0.83rem;
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-dot {
+  width: 9px; height: 9px; border-radius: 50%; margin-top: 5px; flex-shrink: 0;
+}
+.activity-meta { font-size: 0.73rem; color: var(--ink-light); margin-top: 2px; font-weight: 600; }
+
+.insight-pill {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: var(--r-md);
+  background: var(--warm-grey-1); margin-bottom: 8px;
+  font-size: 0.82rem; font-weight: 600;
+}
+.insight-pill:last-child { margin-bottom: 0; }
+.insight-icon { font-size: 1.1rem; }
+
+.search-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--white); border: 2px solid var(--warm-grey-2);
+  border-radius: var(--r-full); padding: 0 16px;
+  margin-bottom: 16px; transition: border-color 0.15s;
+}
+.search-bar:focus-within { border-color: var(--lm-teal); }
+.search-bar input { border: none; background: none; padding: 10px 0; flex: 1; outline: none; font-size: 0.85rem; font-family: 'Nunito Sans', sans-serif; }
+
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.filter-chip {
+  padding: 5px 14px; border-radius: var(--r-full);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.77rem; font-weight: 700;
+  border: 2px solid var(--warm-grey-2); background: var(--white);
+  cursor: pointer; transition: all 0.12s; color: var(--ink-mid);
+}
+.filter-chip:hover { border-color: var(--lm-navy); color: var(--lm-navy); }
+.filter-chip.active { background: var(--lm-navy); color: #fff; border-color: var(--lm-navy); }
+
+/* Progress ring for 360 */
+.progress-ring-wrap {
+  display: flex; align-items: center; justify-content: center;
+  gap: 24px; flex-wrap: wrap; margin: 16px 0;
+}
+.ring-item { text-align: center; }
+.ring-label { font-size: 0.75rem; font-weight: 700; color: var(--ink-mid); margin-top: 8px; }
+.ring-sub { font-size: 0.68rem; color: var(--ink-light); }
+svg.progress-ring { transform: rotate(-90deg); }
+.progress-ring-bg { fill: none; stroke: var(--warm-grey-2); }
+.progress-ring-fill { fill: none; stroke-linecap: round; transition: stroke-dashoffset 0.7s ease; }
+
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .reviewer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ════════════════════════════════════════════════════════
+   APPRAISAL SECTION STYLES
+════════════════════════════════════════════════════════ */
+
+/* Level selector cards */
+.level-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 8px; }
+.level-card {
+  border: 3px solid var(--warm-grey-2);
+  border-radius: var(--r-xl);
+  padding: 26px 22px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.34,1.3,0.64,1);
+  background: var(--white);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.level-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--warm-grey-2);
+  transition: background 0.2s;
+}
+.level-card:hover { border-color: var(--lm-teal); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.level-card:hover::before { background: var(--lm-teal); }
+.level-card.selected-allstaff { border-color: var(--lm-teal); background: var(--lm-teal-pale); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.level-card.selected-allstaff::before { background: var(--lm-teal); }
+.level-card.selected-leadership { border-color: var(--lm-navy); background: rgba(30,45,90,0.04); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.level-card.selected-leadership::before { background: var(--lm-navy); }
+.level-icon { font-size: 2.4rem; margin-bottom: 10px; }
+.level-title { font-family: 'Nunito', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--lm-navy); margin-bottom: 4px; }
+.level-desc { font-size: 0.8rem; color: var(--ink-light); line-height: 1.5; }
+.level-tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 10px; }
+.level-tag { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: var(--r-full); background: var(--warm-grey-2); color: var(--ink-light); }
+.level-card.selected-allstaff .level-tag { background: rgba(59,191,173,0.2); color: var(--lm-teal-dark); }
+.level-card.selected-leadership .level-tag { background: rgba(30,45,90,0.1); color: var(--lm-navy); }
+.level-check {
+  position: absolute; top: 12px; right: 12px;
+  width: 24px; height: 24px; border-radius: var(--r-full);
+  display: none; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 800;
+}
+.level-card.selected-allstaff .level-check { display: flex; background: var(--lm-teal); color: #fff; }
+.level-card.selected-leadership .level-check { display: flex; background: var(--lm-navy); color: #fff; }
+
+/* Progress stepper */
+.appraisal-stepper {
+  display: flex; align-items: center;
+  margin-bottom: 28px;
+  background: var(--white);
+  border: 1px solid var(--warm-grey-2);
+  border-radius: var(--r-xl);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-xs);
+  gap: 0;
+}
+.step-item {
+  display: flex; align-items: center; gap: 8px;
+  flex: 1;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: var(--r-md);
+  transition: background 0.12s;
+  position: relative;
+}
+.step-item:hover { background: var(--warm-grey-1); }
+.step-dot {
+  width: 28px; height: 28px; border-radius: var(--r-full);
+  border: 2px solid var(--warm-grey-3);
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem; font-weight: 800;
+  color: var(--ink-light);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.step-item.done .step-dot { background: var(--lm-mint); border-color: var(--lm-teal-dark); color: #fff; }
+.step-item.active .step-dot { background: var(--lm-yellow); border-color: var(--lm-yellow-dark); color: var(--lm-navy); box-shadow: 0 0 0 3px var(--lm-yellow-pale); }
+.step-text { font-family: 'Nunito', sans-serif; font-size: 0.76rem; font-weight: 700; color: var(--ink-light); line-height: 1.2; }
+.step-item.active .step-text { color: var(--lm-navy); }
+.step-item.done .step-text { color: var(--lm-teal-dark); }
+.step-connector {
+  width: 24px; height: 2px;
+  background: var(--warm-grey-2);
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+.step-connector.done { background: var(--lm-mint); }
+
+/* Appraisal panels */
+.appraisal-panel { display: none; }
+.appraisal-panel.active { display: block; }
+
+/* Delivery reflection table */
+.delivery-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.delivery-table th {
+  background: var(--lm-navy);
+  color: #fff;
+  padding: 11px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.delivery-table th:first-child { border-radius: var(--r-sm) 0 0 0; }
+.delivery-table th:last-child  { border-radius: 0 var(--r-sm) 0 0; }
+.delivery-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--warm-grey-2);
+  border-right: 1px solid var(--warm-grey-2);
+  vertical-align: top;
+}
+.delivery-table td:first-child { border-left: 1px solid var(--warm-grey-2); }
+.delivery-table tr:last-child td { border-bottom: 1px solid var(--warm-grey-2); }
+.delivery-table textarea {
+  border: none; background: none; resize: none;
+  width: 100%; font-size: 0.82rem; min-height: 60px;
+  font-family: 'Nunito Sans', sans-serif; color: var(--ink);
+  outline: none; padding: 0;
+}
+.delivery-table textarea:focus { background: var(--lm-yellow-pale); border-radius: 4px; padding: 3px; }
+.delivery-row-num {
+  width: 28px; height: 28px; border-radius: var(--r-full);
+  background: var(--lm-yellow); color: var(--lm-navy);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: 'Nunito', sans-serif; font-size: 0.75rem; font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Competency rating rows */
+.comp-rating-card {
+  border: 2px solid var(--warm-grey-2);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  margin-bottom: 12px;
+  background: var(--white);
+  transition: border-color 0.15s;
+}
+.comp-rating-card:hover { border-color: var(--warm-grey-3); }
+.comp-rating-card.leadership-comp { border-left: 4px solid var(--lm-navy); }
+.comp-rating-card.allstaff-comp  { border-left: 4px solid var(--lm-teal); }
+.comp-rating-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  margin-bottom: 10px;
+}
+.comp-rating-name {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.92rem; font-weight: 800;
+  color: var(--lm-navy);
+  margin-bottom: 2px;
+}
+.comp-behaviour {
+  font-size: 0.76rem; color: var(--ink-light);
+  font-style: italic;
+}
+.comp-evidence-label { font-size: 0.72rem; font-weight: 700; color: var(--ink-mid); margin-bottom: 4px; margin-top: 8px; display: block; font-family: 'Nunito', sans-serif; }
+.rating-4-btns { display: flex; gap: 6px; }
+.r4-btn {
+  display: flex; flex-direction: column; align-items: center;
+  width: 56px; padding: 6px 4px;
+  border-radius: var(--r-md);
+  border: 2px solid var(--warm-grey-2);
+  background: var(--white); cursor: pointer;
+  transition: all 0.15s; gap: 2px;
+}
+.r4-btn:hover { border-color: var(--lm-teal); background: var(--lm-teal-pale); }
+.r4-btn.r4-1.active { border-color: var(--lm-coral); background: var(--lm-coral-pale); }
+.r4-btn.r4-2.active { border-color: var(--lm-yellow-dark); background: var(--lm-yellow-pale); }
+.r4-btn.r4-3.active { border-color: var(--lm-teal-dark); background: var(--lm-teal-pale); }
+.r4-btn.r4-4.active { border-color: var(--lm-navy); background: rgba(30,45,90,0.07); }
+.r4-num {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem; font-weight: 800;
+  color: var(--ink-mid);
+}
+.r4-btn.active .r4-num { color: var(--lm-navy); }
+.r4-label { font-size: 0.6rem; font-weight: 700; text-align: center; line-height: 1.2; color: var(--ink-light); }
+.r4-btn.active .r4-label { color: var(--lm-navy); }
+
+/* Section average score display */
+.section-avg {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 10px; padding: 12px 16px;
+  background: var(--warm-grey-1);
+  border-radius: var(--r-md);
+  margin-top: 4px;
+}
+.section-avg-label { font-family: 'Nunito', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--ink-mid); }
+.section-avg-score {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.5rem; font-weight: 800;
+  color: var(--lm-navy);
+}
+.section-avg-bar {
+  flex: 1; height: 8px; background: var(--warm-grey-2);
+  border-radius: var(--r-full); overflow: hidden; max-width: 200px;
+}
+.section-avg-fill { height: 100%; border-radius: var(--r-full); background: linear-gradient(90deg, var(--lm-teal), var(--lm-mint)); transition: width 0.5s ease; }
+
+/* Learning journey table */
+.learning-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.83rem; }
+.learning-table th {
+  background: linear-gradient(90deg, var(--lm-teal-dark), var(--lm-teal));
+  color: #fff; padding: 10px 13px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.learning-table th:first-child { border-radius: var(--r-sm) 0 0 0; }
+.learning-table th:last-child  { border-radius: 0 var(--r-sm) 0 0; }
+.learning-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--warm-grey-2);
+  border-right: 1px solid var(--warm-grey-2);
+  vertical-align: top;
+}
+.learning-table td:first-child { border-left: 1px solid var(--warm-grey-2); }
+.learning-table tr:last-child td { border-bottom: 1px solid var(--warm-grey-2); }
+.learning-table textarea {
+  border: none; background: none; resize: none;
+  width: 100%; min-height: 52px; font-size: 0.82rem;
+  font-family: 'Nunito Sans', sans-serif; color: var(--ink);
+  outline: none; padding: 0;
+}
+.learning-table textarea:focus { background: var(--lm-teal-pale); border-radius: 4px; padding: 3px; }
+
+/* Overall summary block */
+.summary-block {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 2px solid var(--warm-grey-2);
+  margin-bottom: 14px;
+}
+.summary-block-head {
+  background: var(--lm-navy);
+  color: #fff; padding: 10px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem; font-weight: 800;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.summary-block textarea {
+  width: 100%; padding: 14px 16px;
+  border: none; background: var(--white);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 0.85rem; color: var(--ink);
+  resize: vertical; min-height: 80px;
+  outline: none;
+}
+.summary-block textarea:focus { background: var(--lm-yellow-pale); }
+
+/* Total score card */
+.score-display {
+  background: linear-gradient(135deg, var(--lm-navy), var(--lm-navy-mid));
+  border-radius: var(--r-xl);
+  padding: 28px;
+  text-align: center;
+  color: #fff;
+  position: relative; overflow: hidden;
+}
+.score-display::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(249,194,52,0.12) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+.score-display-num {
+  font-family: 'Nunito', sans-serif;
+  font-size: 4rem; font-weight: 800;
+  line-height: 1; margin-bottom: 4px;
+  color: var(--lm-yellow);
+  position: relative;
+}
+.score-display-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); position: relative; font-weight: 600; }
+.score-display-descriptor {
+  display: inline-block;
+  margin-top: 12px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 18px; border-radius: var(--r-full);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem; font-weight: 800;
+  color: #fff; position: relative;
+}
+
+/* Rating scale legend */
+.rating-legend {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 8px;
+  margin-bottom: 20px;
+}
+.legend-item {
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  border: 2px solid transparent;
+}
+.legend-1 { background: var(--lm-coral-pale); border-color: var(--lm-coral); }
+.legend-2 { background: var(--lm-yellow-pale); border-color: var(--lm-yellow-dark); }
+.legend-3 { background: var(--lm-teal-pale); border-color: var(--lm-teal); }
+.legend-4 { background: rgba(30,45,90,0.06); border-color: var(--lm-navy); }
+.legend-num { font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 800; }
+.legend-1 .legend-num { color: var(--lm-coral-dark); }
+.legend-2 .legend-num { color: var(--lm-yellow-dark); }
+.legend-3 .legend-num { color: var(--lm-teal-dark); }
+.legend-4 .legend-num { color: var(--lm-navy); }
+.legend-desc { font-size: 0.72rem; font-weight: 700; color: var(--ink-mid); line-height: 1.3; margin-top: 2px; }
+
+/* Section header banner */
+.section-banner {
+  border-radius: var(--r-lg);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 14px;
+}
+.section-banner.teal   { background: var(--lm-teal-pale); border: 2px solid var(--lm-teal); }
+.section-banner.navy   { background: rgba(30,45,90,0.06); border: 2px solid var(--lm-navy); }
+.section-banner.yellow { background: var(--lm-yellow-pale); border: 2px solid var(--lm-yellow-dark); }
+.section-banner.coral  { background: var(--lm-coral-pale); border: 2px solid var(--lm-coral); }
+.section-banner-icon { font-size: 1.8rem; }
+.section-banner h3 { font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--lm-navy); margin-bottom: 2px; }
+.section-banner p { font-size: 0.78rem; color: var(--ink-light); }
+
+/* Independent select */
+.independence-select {
+  padding: 5px 10px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--warm-grey-2);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem; font-weight: 700;
+  background: var(--white); color: var(--ink-mid);
+  cursor: pointer; outline: none;
+  width: 100%;
+}
+.independence-select:focus { border-color: var(--lm-teal); }
+
+/* Considerations badge */
+.consideration-input {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--lm-yellow-pale);
+  border: 2px solid var(--lm-yellow-dark);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--lm-navy);
+  margin-top: 8px;
+}
+
+/* Print styles for appraisal */
+@media print {
+  .sidebar, .topbar, .btn, .appraisal-stepper { display: none !important; }
+  .app-shell { grid-template-columns: 1fr !important; }
+  .main-content { padding: 0 !important; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+  .appraisal-panel { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+<!-- ══ TOP BAR ══ -->
+<header class="topbar">
+  <div class="topbar-logo">
+    <div class="lm-logo-mark">
+      <!-- Lively Minds logo mark: overlapping circles motif -->
+      <img src="Lively Minds Horizontal Dark 1.png" alt="Lively Minds" 
+      />
+    </div>
+    <div class="topbar-brand-text">
+      
+      <span>Performance Management &amp; Development Hub</span>
+    </div>
+  </div>
+  <div class="topbar-divider"></div>
+  <div class="topbar-pills">
+    <div class="topbar-pill active">My Hub</div>
+    <div class="topbar-pill" id="roleToggle" onclick="toggleRole()">Manager View</div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-notif" title="Notifications">🔔<div class="notif-dot"></div></div>
+    <span class="topbar-username" id="topbarUser">Michael Atengdem</span>
+    <div class="topbar-avatar" id="topbarAvatar">MA</div>
+  </div>
+</header>
+
+<!-- ══ SIDEBAR ══ -->
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">My Performance</div>
+    <div class="nav-item active" data-page="dashboard" onclick="navigate(this)">
+      <div class="nav-icon">🏠</div> Dashboard
+    </div>
+    <div class="nav-item" data-page="my-goals" onclick="navigate(this)">
+      <div class="nav-icon">🎯</div> My Goals
+    </div>
+    <div class="nav-item" data-page="my-pdp" onclick="navigate(this)">
+      <div class="nav-icon">🌱</div> Development Plan
+    </div>
+    <div class="nav-item" data-page="my-reviews" onclick="navigate(this)">
+      <div class="nav-icon">📋</div> My Reviews
+      <span class="nav-badge">1</span>
+    </div>
+    <div class="nav-item" data-page="feedback-360" onclick="navigate(this)">
+      <div class="nav-icon">🔄</div> 360° Feedback
+      <span class="nav-badge" id="badge360">3</span>
+    </div>
+    <div class="nav-item" data-page="appraisal" onclick="navigate(this)">
+      <div class="nav-icon">📝</div> Appraisal
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Manager Tools</div>
+    <div class="nav-item" data-page="team-overview" onclick="navigate(this)">
+      <div class="nav-icon">👥</div> Team Overview
+    </div>
+    <div class="nav-item" data-page="review-forms" onclick="navigate(this)">
+      <div class="nav-icon">✏️</div> Review Forms
+    </div>
+    <div class="nav-item" data-page="competencies" onclick="navigate(this)">
+      <div class="nav-icon">⭐</div> Competencies
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Reporting &amp; Admin</div>
+    <div class="nav-item" data-page="reporting" onclick="navigate(this)">
+      <div class="nav-icon">📊</div> Reporting
+    </div>
+    <div class="nav-item" data-page="powerautomate" onclick="navigate(this)">
+      <div class="nav-icon">⚡</div> Automations
+    </div>
+    <div class="nav-item" data-page="settings" onclick="navigate(this)">
+      <div class="nav-icon">⚙️</div> Settings
+    </div>
+  </div>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<main class="main-content">
+
+<!-- ── DASHBOARD ── -->
+<section class="page active" id="page-dashboard">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1>Good morning, Michael 👋</h1>
+      <p>Review period: April 2026 – March 2027 &nbsp;·&nbsp; <span id="dashDate"></span></p>
+    </div>
+    <button class="btn btn-yellow" onclick="navigate(document.querySelector('[data-page=my-goals]'))">🎯 Update my goals</button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card yellow">
+      <div class="stat-value">3/5</div>
+      <div class="stat-label">Goals On Track</div>
+      <div class="stat-delta">↑ 1 since last month</div>
+    </div>
+    <div class="stat-card teal">
+      <div class="stat-value">68%</div>
+      <div class="stat-label">PDP Progress</div>
+      <div class="stat-delta">↑ 12% this quarter</div>
+    </div>
+    <div class="stat-card coral">
+      <div class="stat-value">3</div>
+      <div class="stat-label">360° Pending</div>
+      <div class="stat-delta">Deadline: 30 Jun</div>
+    </div>
+    <div class="stat-card navy">
+      <div class="stat-value">Jul '26</div>
+      <div class="stat-label">Mid-Cycle Review</div>
+      <div class="stat-delta">~ 6 weeks away</div>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:14px">
+        <div><div class="card-title">Recent Activity</div><div class="card-subtitle">Your performance record</div></div>
+      </div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--lm-mint)"></div><div><div>Goal 3 updated — <b>HR Planning Tracker</b> created &amp; shared</div><div class="activity-meta">2 days ago · You</div></div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--lm-yellow)"></div><div><div>3 people nominated for your 360° feedback cycle</div><div class="activity-meta">4 days ago · Sarah Chen (Manager)</div></div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--lm-teal)"></div><div><div>PDP milestone "Initial Progress" marked complete</div><div class="activity-meta">5 days ago · Sarah Chen (Manager)</div></div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--lm-coral)"></div><div><div>Mid-cycle review scheduled for <b>14 July 2026</b></div><div class="activity-meta">1 week ago · HR Admin</div></div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--lm-navy-light)"></div><div><div>Annual goals approved by Sarah Chen</div><div class="activity-meta">3 weeks ago · Sarah Chen</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">Key Insights</div>
+      <div class="insight-pill"><span class="insight-icon">⚠️</span><span>Q1 improvement suggestion <b>overdue</b> — due end of June</span></div>
+      <div class="insight-pill"><span class="insight-icon">📝</span><span>3 colleagues awaiting your 360° response</span></div>
+      <div class="insight-pill"><span class="insight-icon">✅</span><span>Competency self-assessment submitted last week</span></div>
+      <div class="insight-pill"><span class="insight-icon">🗓️</span><span>Mid-cycle self-assessment opens in 3 weeks</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MY GOALS ── -->
+<section class="page" id="page-my-goals">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1>My Goals</h1>
+      <p>April 2026 – March 2027 · HR Coordinator / Band 8</p>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-outline btn-sm" onclick="exportGoals()">📄 Export</button>
+      <button class="btn btn-yellow" onclick="openAIGoalAssist()">✨ AI Assistant</button>
+    </div>
+  </div>
+
+  <div class="ai-bar">
+    <div class="ai-bar-icon">✨</div>
+    <div class="ai-bar-text">
+      <h4>AI Goal Assistant — powered by Claude</h4>
+      <p>Generate SMART goal suggestions tailored to your role, or get feedback on your existing goals</p>
+    </div>
+    <button class="btn btn-sm" onclick="openAIGoalAssist()">Try it</button>
+  </div>
+
+  <div class="card">
+    <div class="form-section">
+
+      <!-- Row 1: Employee name / Role / Review period -->
+      <div class="form-row three">
+        <div>
+          <label>Employee Name</label>
+          <input type="text" id="gs-employeeName" value="Illustrative Postholder"
+            placeholder="Auto-filled from M365">
+        </div>
+        <div>
+          <label>Role Title / Band</label>
+          <input type="text" id="gs-roleBand" value="HR Coordinator / Band 8 — Officer / Analyst">
+        </div>
+        <div>
+          <label>Review Period</label>
+          <input type="text" id="gs-reviewPeriod" value="April 2026 – March 2027">
+        </div>
+      </div>
+
+      <!-- Row 2: Supervisor name + email lookup -->
+      <div class="form-row" style="align-items:flex-end;gap:14px">
+        <div>
+          <label>Supervisor Name</label>
+          <input type="text" id="gs-supervisorName"
+            placeholder="Auto-filled from your Microsoft 365 tenant"
+            oninput="onGsSupervisorNameEdit(this.value)">
+        </div>
+        <div>
+          <label>Supervisor Email</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="email" id="gs-supervisorEmail"
+              placeholder="supervisor@livelyminds.org"
+              oninput="onGsSupervisorEmailEdit(this.value)"
+              style="flex:1">
+            <button class="btn btn-teal btn-sm" onclick="gsLookupSupervisor()"
+              id="gs-lookupBtn" title="Look up in Microsoft 365 tenant"
+              style="white-space:nowrap;flex-shrink:0">
+              🔍 Look up
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Supervisor resolved / status card -->
+      <div id="gs-supervisorCard" style="display:none;margin-top:10px"></div>
+
+      <!-- Row 3: Role Purpose -->
+      <div class="form-row full" style="margin-top:4px">
+        <div>
+          <label>Role Purpose <span style="font-weight:400;color:var(--ink-light)">(from role description)</span></label>
+          <textarea id="gs-rolePurpose" rows="2">To maintain accurate HR records, coordinate recruitment and onboarding, and provide professional HR administrative support to the organisation.</textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="goalsContainer"></div>
+    <button class="add-btn" onclick="addNewGoal()">＋ Add another goal (max 5)</button>
+
+    <div class="form-section" style="margin-top:24px;border-top:1px solid var(--warm-grey-2);padding-top:24px;border-bottom:none">
+      <div class="form-section-title">📌 Competency Focus &amp; Context</div>
+      <div class="form-row full"><div><label>Real competency focus for this period</label><textarea rows="3">My main competency focus is Thinks Ahead, particularly planning work earlier, anticipating deadlines and raising risks before they become urgent. I also want to strengthen Communicates with Clarity and Purpose, especially being more confident and direct when chasing outstanding information from managers or staff.</textarea></div></div>
+      <div class="form-row full"><div><label>Development priority</label><textarea rows="3">My development priority is to move from being mainly responsive to becoming more proactive in planning, escalation and process improvement.</textarea></div></div>
+      <div class="form-row full"><div><label>Dependencies / risks</label><textarea rows="3">Delivery depends on managers providing recruitment and contract information on time, accurate staff data being available, and timely payroll information from Finance.</textarea></div></div>
+      <div class="form-row full"><div><label>How success will be evidenced</label><textarea rows="4">PeopleHR records and staff files being accurate and up to date. Payroll inputs and contract changes submitted by agreed deadlines. Recruitment and onboarding trackers showing timely completion of key steps. Reduced number of last-minute corrections or missing documents. At least one practical process improvement suggestion each quarter.</textarea></div></div>
+    </div>
+
+    <div class="signature-area">
+      <div class="signature-box"><div class="signature-label">Line Manager Signature</div><div class="signature-line"></div><div class="signature-label">Date _______________</div></div>
+      <div class="signature-box"><div class="signature-label">Employee Signature</div><div class="signature-line"></div><div class="signature-label">Date _______________</div></div>
+    </div>
+
+    <div class="btn-group" style="margin-top:20px">
+      <button class="btn btn-primary" onclick="saveGoals()">💾 Save</button>
+      <button class="btn btn-outline" onclick="exportGoals()">📄 Export to Word</button>
+      <button class="btn btn-yellow" onclick="submitForApproval()">✉️ Submit for Approval</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── MY PDP ── -->
+<section class="page" id="page-my-pdp">
+  <div class="page-header">
+    <div class="page-header-text"><h1>Development Plan</h1><p>Track your skills and learning progress.</p></div>
+    <button class="btn btn-primary" onclick="savePDP()">💾 Save PDP</button>
+  </div>
+  <div class="card">
+    <div class="form-section">
+      <div class="form-section-title">🎓 Development Focus</div>
+      <div class="form-row full"><div><label>Skill to strengthen</label><input type="text" value="Forward planning, prioritisation and confident follow-up communication."></div></div>
+      <div class="form-row full"><div><label>Evidence for this development need</label><textarea rows="3">In the previous review period, core HR administration was delivered reliably. However, some tasks became pressured because deadlines were not always anticipated early enough and escalation was sometimes delayed.</textarea></div></div>
+      <div class="form-row"><div><label>How progress will be observed</label><textarea rows="4">More consistent tracker use, earlier deadline identification, clearer reminders to managers, and fewer last-minute corrections.</textarea></div><div><label>Timescale</label><textarea rows="4">Initial progress by July 2026; sustained evidence by September 2026; reviewed at mid-cycle and year-end.</textarea></div></div>
+      <div class="form-row full"><div><label>Support / learning required</label><textarea rows="3">Weekly planning check-in with line manager for first two months. Follow-up email templates. Coaching on prioritisation during busy periods.</textarea></div></div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">🗓️ Milestones</div>
+      <div class="pdp-timeline" id="pdpTimeline"></div>
+      <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="addMilestone()">+ Add Milestone</button>
+    </div>
+    <div class="form-section" style="border-bottom:none">
+      <div class="form-section-title">📚 Learning Activities</div>
+      <table class="review-table"><thead><tr><th>Activity</th><th>Type</th><th>Date</th><th>Status</th><th></th></tr></thead>
+      <tbody id="learningLogBody">
+        <tr><td>Weekly planning check-in with Sarah</td><td><span class="badge badge-navy">Coaching</span></td><td>Ongoing</td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+        <tr><td>Follow-up email templates from HR toolkit</td><td><span class="badge badge-navy">Resource</span></td><td>Jun 2026</td><td><span class="badge badge-yellow">Planned</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+        <tr><td>Prioritisation skills workshop</td><td><span class="badge badge-navy">Training</span></td><td>Jul 2026</td><td><span class="badge badge-grey">Not started</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+      </tbody></table>
+      <button class="btn btn-outline btn-sm" style="margin-top:10px" onclick="addLearningActivity()">+ Add Activity</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── MY REVIEWS ── -->
+<section class="page" id="page-my-reviews">
+  <div class="page-header"><div class="page-header-text"><h1>My Reviews</h1><p>Performance review history and upcoming meetings.</p></div></div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'review-upcoming')">Upcoming</button>
+    <button class="tab-btn" onclick="switchTab(this,'review-history')">History</button>
+    <button class="tab-btn" onclick="switchTab(this,'review-self-assess')">Self-Assessment</button>
+  </div>
+  <div class="tab-panel active" id="review-upcoming">
+    <div class="card">
+      <div class="flex-between">
+        <div><div class="card-title">Mid-Cycle Review</div><div class="card-subtitle">Scheduled: 14 July 2026 · 10:00 AM · Teams</div></div>
+        <span class="badge badge-yellow" style="font-size:0.8rem;padding:5px 14px">6 weeks</span>
+      </div>
+      <div class="separator"></div>
+      <div class="form-row"><div><label>Reviewer</label><input type="text" value="Sarah Chen" readonly></div><div><label>Location</label><input type="text" value="Microsoft Teams — invite sent"></div></div>
+      <div class="form-row full"><div><label>Pre-meeting notes (shared with your manager)</label><textarea rows="3" placeholder="Achievements to highlight, questions, or topics for discussion..."></textarea></div></div>
+      <div class="btn-group"><button class="btn btn-primary">📅 Accept Meeting</button><button class="btn btn-outline">💬 Suggest Reschedule</button></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="review-history">
+    <table class="review-table"><thead><tr><th>Review Type</th><th>Date</th><th>Reviewer</th><th>Rating</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><div class="staff-name">Annual Review 2025–26</div></td><td>Mar 2026</td><td>Sarah Chen</td><td><span class="badge badge-navy">Meets Expectations</span></td><td><span class="badge badge-green">Signed off</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+      <tr><td><div class="staff-name">Mid-Cycle 2025–26</div></td><td>Sep 2025</td><td>Sarah Chen</td><td><span class="badge badge-navy">On Track</span></td><td><span class="badge badge-green">Signed off</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+    </tbody></table>
+  </div>
+  <div class="tab-panel" id="review-self-assess">
+    <div class="card">
+      <div class="card-title">Self-Assessment — Mid-Cycle 2026</div>
+      <div class="card-subtitle">Due before your review on 14 July 2026</div>
+      <div class="separator"></div>
+      <div id="selfAssessGoals"></div>
+      <div class="form-row full" style="margin-top:12px"><div><label>What are you most proud of this period?</label><textarea rows="3" placeholder="Key achievements and strengths..."></textarea></div></div>
+      <div class="form-row full"><div><label>What could you have done differently?</label><textarea rows="3" placeholder="Constructive reflection on areas to improve..."></textarea></div></div>
+      <div class="form-row full"><div><label>What support would help you perform better?</label><textarea rows="3" placeholder="Resources, training, process changes..."></textarea></div></div>
+      <div class="btn-group" style="margin-top:14px">
+        <button class="btn btn-primary" onclick="toast('Self-assessment submitted ✓','success')">✉️ Submit</button>
+        <button class="btn btn-outline">💾 Save Draft</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     360° FEEDBACK — FULL SECTION
+══════════════════════════════════════ -->
+<section class="page" id="page-feedback-360">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1>360° Feedback</h1>
+      <p>Review cycle: April–June 2026 &nbsp;·&nbsp; Feedback is anonymous where requested</p>
+    </div>
+    <button class="btn btn-yellow" onclick="open360RequestModal()">+ Request Feedback</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'t360-mine')">My 360 Feedback</button>
+    <button class="tab-btn" onclick="switchTab(this,'t360-give')">Give Feedback (3)</button>
+    <button class="tab-btn" onclick="switchTab(this,'t360-results')">My Results</button>
+    <button class="tab-btn" onclick="switchTab(this,'t360-manage')">Manage Cycle</button>
+  </div>
+
+  <!-- MY 360 FEEDBACK (who I've requested) -->
+  <div class="tab-panel active" id="t360-mine">
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:16px">
+        <div><div class="card-title">My Nominated Reviewers</div><div class="card-subtitle">6 people nominated · 3 responded · Deadline: 30 June 2026</div></div>
+        <div class="btn-group">
+          <button class="btn btn-outline btn-sm" onclick="open360RequestModal()">+ Add Reviewer</button>
+          <button class="btn btn-coral btn-sm" onclick="toast('Reminder sent to 3 pending reviewers','success')">📧 Send Reminders</button>
+        </div>
+      </div>
+
+      <!-- Progress rings -->
+      <div class="progress-ring-wrap">
+        <div class="ring-item">
+          <svg class="progress-ring" width="80" height="80" viewBox="0 0 80 80">
+            <circle class="progress-ring-bg" cx="40" cy="40" r="32" stroke-width="7"/>
+            <circle class="progress-ring-fill" cx="40" cy="40" r="32" stroke-width="7" stroke="var(--lm-mint)"
+              stroke-dasharray="201" stroke-dashoffset="70"/>
+          </svg>
+          <div class="ring-label">3/6 Responded</div><div class="ring-sub">Overall</div>
+        </div>
+        <div class="ring-item">
+          <svg class="progress-ring" width="80" height="80" viewBox="0 0 80 80">
+            <circle class="progress-ring-bg" cx="40" cy="40" r="32" stroke-width="7"/>
+            <circle class="progress-ring-fill" cx="40" cy="40" r="32" stroke-width="7" stroke="var(--lm-yellow)"
+              stroke-dasharray="201" stroke-dashoffset="67"/>
+          </svg>
+          <div class="ring-label">1/2 Peers</div><div class="ring-sub">Responded</div>
+        </div>
+        <div class="ring-item">
+          <svg class="progress-ring" width="80" height="80" viewBox="0 0 80 80">
+            <circle class="progress-ring-bg" cx="40" cy="40" r="32" stroke-width="7"/>
+            <circle class="progress-ring-fill" cx="40" cy="40" r="32" stroke-width="7" stroke="var(--lm-teal)"
+              stroke-dasharray="201" stroke-dashoffset="100"/>
+          </svg>
+          <div class="ring-label">1/2 Reports</div><div class="ring-sub">Responded</div>
+        </div>
+        <div class="ring-item">
+          <svg class="progress-ring" width="80" height="80" viewBox="0 0 80 80">
+            <circle class="progress-ring-bg" cx="40" cy="40" r="32" stroke-width="7"/>
+            <circle class="progress-ring-fill" cx="40" cy="40" r="32" stroke-width="7" stroke="var(--lm-coral)"
+              stroke-dasharray="201" stroke-dashoffset="0"/>
+          </svg>
+          <div class="ring-label">1/1 Manager</div><div class="ring-sub">Responded</div>
+        </div>
+      </div>
+
+      <div class="reviewer-grid" id="reviewerGrid"></div>
+    </div>
+  </div>
+
+  <!-- GIVE FEEDBACK -->
+  <div class="tab-panel" id="t360-give">
+    <div id="giveList"></div>
+  </div>
+
+  <!-- MY RESULTS -->
+  <div class="tab-panel" id="t360-results">
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:16px">
+        <div><div class="card-title">Your 360° Results — Cycle: Apr–Jun 2026</div><div class="card-subtitle">Based on 3 responses (anonymised). Results shared by manager after sign-off.</div></div>
+        <span class="badge badge-yellow">Partial — awaiting more responses</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div>
+          <div style="font-size:0.82rem;font-weight:700;margin-bottom:12px;color:var(--lm-navy)">Competency Ratings (1–5)</div>
+          <div id="resultsCompChart"></div>
+        </div>
+        <div>
+          <div style="font-size:0.82rem;font-weight:700;margin-bottom:12px;color:var(--lm-navy)">Key Themes from Feedback</div>
+          <div style="margin-bottom:10px;padding:12px;background:var(--lm-teal-pale);border-radius:var(--r-md);border-left:4px solid var(--lm-teal)">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--lm-teal-dark);margin-bottom:4px">💪 Strengths</div>
+            <div style="font-size:0.82rem;color:var(--ink)">Reliable and thorough in completing tasks. Strong knowledge of HR processes. Colleagues trust you to handle sensitive information with discretion.</div>
+          </div>
+          <div style="padding:12px;background:var(--lm-yellow-pale);border-radius:var(--r-md);border-left:4px solid var(--lm-yellow-dark)">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--lm-yellow-dark);margin-bottom:4px">🌱 Development Areas</div>
+            <div style="font-size:0.82rem;color:var(--ink)">Being more proactive in flagging issues before they escalate. Building confidence in challenging upward when deadlines are at risk.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="separator"></div>
+      <div style="font-size:0.82rem;font-weight:700;margin-bottom:10px;color:var(--lm-navy)">Individual Comments (anonymised)</div>
+      <div id="feedbackComments"></div>
+    </div>
+  </div>
+
+  <!-- MANAGE CYCLE (Manager view) -->
+  <div class="tab-panel" id="t360-manage">
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:16px">
+        <div><div class="card-title">Manage 360 Cycle — Apr–Jun 2026</div><div class="card-subtitle">Monitor and close feedback cycles for your team</div></div>
+        <button class="btn btn-primary" onclick="toast('New cycle started and staff notified','success')">+ New Cycle</button>
+      </div>
+      <table class="review-table"><thead><tr><th>Employee</th><th>Reviewers Invited</th><th>Responses</th><th>Deadline</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><div class="staff-name">Alex Thompson</div><div class="staff-role">HR Coordinator</div></td><td>6</td><td>3</td><td>30 Jun 2026</td><td><span class="badge badge-yellow">In Progress</span></td><td><button class="btn btn-ghost btn-sm" onclick="toast('Reminders sent to 3 pending reviewers','success')">Remind</button></td></tr>
+        <tr><td><div class="staff-name">Jamie Okonkwo</div><div class="staff-role">HR Assistant</div></td><td>5</td><td>5</td><td>30 Jun 2026</td><td><span class="badge badge-green">Complete</span></td><td><button class="btn btn-ghost btn-sm" onclick="toast('Results released to Jamie','success')">Release</button></td></tr>
+        <tr><td><div class="staff-name">Priya Patel</div><div class="staff-role">Recruitment Officer</div></td><td>4</td><td>1</td><td>30 Jun 2026</td><td><span class="badge badge-coral">Low response</span></td><td><button class="btn btn-ghost btn-sm" onclick="toast('Reminders sent','success')">Remind</button></td></tr>
+      </tbody></table>
+      <div class="btn-group" style="margin-top:16px">
+        <button class="btn btn-outline btn-sm" onclick="toast('Cycle report exported','success')">📊 Export Report</button>
+        <button class="btn btn-coral btn-sm" onclick="toast('Bulk reminders sent to all pending reviewers','success')">📧 Bulk Remind All</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM OVERVIEW ── -->
+<section class="page" id="page-team-overview">
+  <div class="page-header"><div class="page-header-text"><h1>Team Overview</h1><p>Monitor performance progress across your team.</p></div></div>
+  <div class="search-bar"><span>🔍</span><input type="text" placeholder="Search by name or role..." oninput="filterTeam(this.value)"></div>
+  <div class="filter-row">
+    <div class="filter-chip active" onclick="teamFilter(this,'all')">All Staff</div>
+    <div class="filter-chip" onclick="teamFilter(this,'on-track')">On Track</div>
+    <div class="filter-chip" onclick="teamFilter(this,'at-risk')">At Risk</div>
+    <div class="filter-chip" onclick="teamFilter(this,'review-due')">Review Due</div>
+    <div class="filter-chip" onclick="teamFilter(this,'no-goals')">No Goals</div>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="review-table"><thead><tr><th>Name</th><th>Role</th><th>Goals</th><th>PDP</th><th>360°</th><th>Next Review</th><th>Status</th><th></th></tr></thead>
+    <tbody id="teamTableBody"></tbody></table>
+  </div>
+</section>
+
+<!-- ── REVIEW FORMS ── -->
+<section class="page" id="page-review-forms">
+  <div class="page-header"><div class="page-header-text"><h1>Review Forms</h1><p>Complete and manage formal performance reviews.</p></div></div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this,'rf-pending')">Pending (2)</button>
+    <button class="tab-btn" onclick="switchTab(this,'rf-done')">Completed</button>
+    <button class="tab-btn" onclick="switchTab(this,'rf-new')">New Review</button>
+  </div>
+  <div class="tab-panel active" id="rf-pending">
+    <div class="card"><div class="flex-between"><div><div class="card-title">Mid-Cycle Review — Alex Thompson</div><div class="card-subtitle">HR Coordinator · Due 14 Jul 2026</div></div><button class="btn btn-coral" onclick="openReviewForm('Alex Thompson')">Start Review</button></div></div>
+    <div class="card"><div class="flex-between"><div><div class="card-title">Mid-Cycle Review — Jamie Okonkwo</div><div class="card-subtitle">HR Assistant · Due 18 Jul 2026</div></div><button class="btn btn-coral" onclick="openReviewForm('Jamie Okonkwo')">Start Review</button></div></div>
+  </div>
+  <div class="tab-panel" id="rf-done">
+    <table class="review-table"><thead><tr><th>Employee</th><th>Review Type</th><th>Completed</th><th>Rating</th><th></th></tr></thead>
+    <tbody><tr><td><div class="staff-name">Alex Thompson</div><div class="staff-role">HR Coordinator</div></td><td>Annual 2025</td><td>Mar 2026</td><td><span class="badge badge-navy">Meets Expectations</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr></tbody></table>
+  </div>
+  <div class="tab-panel" id="rf-new">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:20px">Schedule a New Review</div>
+      <div class="form-row"><div><label>Employee</label><select><option>Select...</option><option>Alex Thompson</option><option>Jamie Okonkwo</option><option>Priya Patel</option></select></div><div><label>Review Type</label><select><option>Mid-Cycle Review</option><option>Annual Review</option><option>Probation Review</option></select></div></div>
+      <div class="form-row"><div><label>Date</label><input type="date"></div><div><label>Reviewer</label><input type="text" value="Sarah Chen"></div></div>
+      <div class="btn-group"><button class="btn btn-primary" onclick="toast('Review scheduled and notifications sent ✓','success')">Schedule</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPETENCIES ── -->
+<section class="page" id="page-competencies">
+  <div class="page-header"><div class="page-header-text"><h1>Competency Framework</h1><p>Assess development across the competency framework.</p></div></div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:4px">Alex Thompson — Self-Assessment</div>
+    <div class="card-subtitle">Rate each competency 1 (developing) to 5 (role model)</div>
+    <div id="competencyGrid" style="margin-top:16px"></div>
+    <div class="btn-group" style="margin-top:20px"><button class="btn btn-primary" onclick="toast('Competency assessment saved ✓','success')">💾 Save</button><button class="btn btn-outline" onclick="toast('Report generated','success')">📊 View Report</button></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     APPRAISAL SECTION — Level-aware annual performance review
+     Supports: All-Staff (6 competencies) and Leadership (12 competencies)
+══════════════════════════════════════════════════════════ -->
+<section class="page" id="page-appraisal">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1>Annual Appraisal</h1>
+      <p>Performance &amp; Development Review · April 2025 – March 2026</p>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-outline btn-sm" onclick="printAppraisal()">🖨️ Print / Export PDF</button>
+      <button class="btn btn-yellow" onclick="saveAppraisal()">💾 Save Progress</button>
+    </div>
+  </div>
+
+  <!-- M365 connection status bar — updated dynamically by JS -->
+  <div id="m365StatusBar" style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--r-md);background:var(--warm-grey-1);border:1px solid var(--warm-grey-3);margin-bottom:20px;font-size:0.82rem;font-weight:600;color:var(--ink-light)">
+    <span>ℹ</span><span>Checking Microsoft 365 connection…</span>
+  </div>
+
+  <!-- ── STEP 1: LEVEL SELECTOR (shown when no level chosen) ── -->
+  <div id="appraisalLevelChooser">
+    <div class="card" style="padding:28px 28px 24px">
+      <div class="card-title" style="font-size:1.1rem;margin-bottom:4px">Choose the appraisal form for this role</div>
+      <div class="card-subtitle" style="margin-bottom:20px">The form will adapt to show the correct sections and competencies for the staff level. You can change this at any time before submission.</div>
+
+      <div class="level-selector">
+        <!-- ALL STAFF -->
+        <div class="level-card" id="levelCard-allstaff" onclick="selectAppraisalLevel('allstaff')">
+          <div class="level-check">✓</div>
+          <div class="level-icon">👤</div>
+          <div class="level-title">All-Staff Form</div>
+          <div class="level-desc">For individual contributors and coordinators. Covers the six core all-staff competencies.</div>
+          <div class="level-tags">
+            <span class="level-tag">HR Coordinator</span>
+            <span class="level-tag">Joint Visits Coordinator</span>
+            <span class="level-tag">Support Roles</span>
+            <span class="level-tag">Officers</span>
+          </div>
+        </div>
+        <!-- LEADERSHIP -->
+        <div class="level-card" id="levelCard-leadership" onclick="selectAppraisalLevel('leadership')">
+          <div class="level-check">✓</div>
+          <div class="level-icon">🏛️</div>
+          <div class="level-title">Leadership Form</div>
+          <div class="level-desc">For managers and senior leads. Covers all-staff competencies plus six additional leadership competencies.</div>
+          <div class="level-tags">
+            <span class="level-tag">District Initiatives Lead</span>
+            <span class="level-tag">Programme Support Lead</span>
+            <span class="level-tag">Managers</span>
+            <span class="level-tag">Senior Coordinators</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;padding:12px 16px;background:var(--lm-yellow-pale);border-radius:var(--r-md);border-left:4px solid var(--lm-yellow-dark);font-size:0.82rem;font-weight:600;color:var(--lm-navy)">
+        💡 Not sure which form applies? Check with HR — the correct form is linked to your grade/band in PeopleHR.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── APPRAISAL FORM (shown after level chosen) ── -->
+  <div id="appraisalFormWrap" style="display:none">
+
+    <!-- Level indicator + change link -->
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      <div id="levelIndicator" style="display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:var(--r-full);font-family:'Nunito',sans-serif;font-size:0.82rem;font-weight:800"></div>
+      <button class="btn btn-ghost btn-sm" onclick="changeAppraisalLevel()" style="font-size:0.78rem">✎ Change form type</button>
+    </div>
+
+    <!-- STEPPER -->
+    <div class="appraisal-stepper" id="appraisalStepper">
+      <div class="step-item active" data-step="0" onclick="goToStep(0)">
+        <div class="step-dot">1</div>
+        <div class="step-text">Header<br>&amp; Context</div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" data-step="1" onclick="goToStep(1)">
+        <div class="step-dot">2</div>
+        <div class="step-text">Delivery<br>Reflection</div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" data-step="2" onclick="goToStep(2)">
+        <div class="step-dot">3</div>
+        <div class="step-text">All-Staff<br>Competencies</div>
+      </div>
+      <div class="step-connector" id="leadershipConnector" style="display:none"></div>
+      <div class="step-item" data-step="3" id="leadershipStep" style="display:none" onclick="goToStep(3)">
+        <div class="step-dot">4</div>
+        <div class="step-text">Leadership<br>Competencies</div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" data-step="4" onclick="goToStep(4)">
+        <div class="step-dot" id="learningStepNum">4</div>
+        <div class="step-text" id="learningStepLabel">Learning<br>Journey</div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" data-step="5" onclick="goToStep(5)">
+        <div class="step-dot" id="summaryStepNum">5</div>
+        <div class="step-text">Summary<br>&amp; Score</div>
+      </div>
+    </div>
+
+    <!-- ═══ PANEL 0: HEADER ═══ -->
+    <div class="appraisal-panel active" id="apanel-0">
+      <div class="card">
+        <div class="section-banner yellow">
+          <div class="section-banner-icon">📋</div>
+          <div><h3>Appraisal Header</h3><p>Complete the employee details before beginning the review sections.</p></div>
+        </div>
+        <div class="form-row three">
+          <div><label>Employee Name</label><input type="text" id="ap-name" value="Illustrative Postholder"></div>
+          <div><label>Role / Team</label><input type="text" id="ap-role" placeholder="e.g. HR Coordinator / Ghana PMU"></div>
+          <div><label>Review Period</label><input type="text" id="ap-period" value="Apr 2025 – Mar 2026"></div>
+        </div>
+        <div class="form-row three">
+          <div><label>Reviewer</label><input type="text" id="ap-reviewer" placeholder="e.g. Deputy Country Director"></div>
+          <div><label>Length of Service</label><input type="text" id="ap-service" placeholder="e.g. 2 yr 6 months"></div>
+          <div><label>360 Nominations</label><input type="text" id="ap-360noms" value="Manager, Direct Report, Direct Report, Peer, Peer"></div>
+        </div>
+        <div class="consideration-input">
+          <span>⚠️</span>
+          <div>
+            <label style="margin-bottom:2px;font-size:0.72rem;color:var(--lm-yellow-dark)">CONSIDERATIONS (Sickness absence / maternity / paternity / other)</label>
+            <input type="text" id="ap-considerations" placeholder="e.g. Maternity leave (3 months) — consider pro-rata expectations" style="border:none;background:none;padding:0;font-size:0.84rem;width:100%;font-weight:600">
+          </div>
+        </div>
+
+        <!-- SUPERVISOR RESOLVED PANEL -->
+        <div id="supervisorResolvedBar" style="display:none;align-items:center;gap:14px;padding:14px 18px;background:var(--lm-teal-pale);border:2px solid var(--lm-teal);border-radius:var(--r-lg);margin-top:16px">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--lm-teal);display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-size:0.85rem;font-weight:800;color:#fff;flex-shrink:0" id="supervisorAvatar">—</div>
+          <div style="flex:1">
+            <div style="font-family:'Nunito',sans-serif;font-size:0.75rem;font-weight:800;color:var(--lm-teal-dark);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Supervisor resolved from your Microsoft 365 tenant</div>
+            <div style="font-size:0.92rem;font-weight:700;color:var(--lm-navy)" id="supervisorResolvedName">—</div>
+            <div style="font-size:0.78rem;color:var(--ink-mid)" id="supervisorResolvedEmail">—</div>
+            <div style="font-size:0.72rem;color:var(--ink-light)" id="supervisorResolvedRole">—</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-size:0.72rem;color:var(--lm-teal-dark);font-weight:700;margin-bottom:6px">This person will receive all submission notifications</div>
+            <button class="btn btn-outline btn-sm" onclick="overrideSupervisor()" style="font-size:0.74rem">✎ Change supervisor</button>
+          </div>
+        </div>
+
+        <!-- SUPERVISOR MANUAL ENTRY (shown if not auto-resolved) -->
+        <div id="supervisorManualEntry" style="margin-top:16px;padding:14px 18px;background:var(--lm-yellow-pale);border:2px solid var(--lm-yellow-dark);border-radius:var(--r-lg)">
+          <div style="font-family:'Nunito',sans-serif;font-size:0.78rem;font-weight:800;color:var(--lm-yellow-dark);margin-bottom:8px">⚡ Supervisor not yet resolved — enter email to look up from your tenant</div>
+          <div style="display:flex;gap:10px;align-items:flex-end">
+            <div style="flex:1">
+              <label>Supervisor email address</label>
+              <input type="email" id="supervisorEmailInput" placeholder="supervisor@livelyminds.org" oninput="this.value=this.value.toLowerCase()">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="lookupSupervisorManually()" style="margin-bottom:1px;white-space:nowrap">🔍 Look up</button>
+          </div>
+          <div id="supervisorLookupStatus" style="font-size:0.75rem;color:var(--ink-light);margin-top:6px"></div>
+        </div>
+        <div class="rating-legend" style="margin-top:24px">
+          <div class="legend-item legend-1"><div class="legend-num">1</div><div class="legend-desc">Below Standard</div></div>
+          <div class="legend-item legend-2"><div class="legend-num">2</div><div class="legend-desc">Partially Meets Standard</div></div>
+          <div class="legend-item legend-3"><div class="legend-num">3</div><div class="legend-desc">Meets Standard</div></div>
+          <div class="legend-item legend-4"><div class="legend-num">4</div><div class="legend-desc">Exceeds Standard</div></div>
+        </div>
+        <div class="btn-group" style="margin-top:8px">
+          <button class="btn btn-primary" onclick="goToStep(1)">Next: Delivery Reflection →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PANEL 1: DELIVERY REFLECTION ═══ -->
+    <div class="appraisal-panel" id="apanel-1">
+      <div class="card">
+        <div class="section-banner teal">
+          <div class="section-banner-icon">🎯</div>
+          <div><h3>Section 1 — Delivery Reflection</h3><p>Record up to 3 key work areas or outcomes, what good looked like, what was learned, and the level of independence shown.</p></div>
+        </div>
+        <div style="overflow-x:auto;margin-bottom:16px">
+          <table class="delivery-table" id="deliveryTable">
+            <thead><tr>
+              <th style="width:36px">#</th>
+              <th>Key work area / outcome</th>
+              <th>What worked well</th>
+              <th>What was learned / needs strengthening</th>
+              <th style="width:90px">Delivered to standard?</th>
+              <th style="width:110px">Level of independence</th>
+              <th style="width:36px"></th>
+            </tr></thead>
+            <tbody id="deliveryTableBody"></tbody>
+          </table>
+        </div>
+        <button class="add-btn" onclick="addDeliveryRow()" id="addDeliveryBtn">＋ Add work area (max 3)</button>
+
+        <div class="separator" style="margin:20px 0"></div>
+        <div style="margin-bottom:6px">
+          <label>Manager summary of delivery reflection</label>
+          <textarea id="ap-deliverySummary" rows="4" placeholder="Write the manager's overall summary of the employee's delivery for the review period. Be specific, balanced and evidence-led..."></textarea>
+        </div>
+        <div class="btn-group" style="margin-top:12px">
+          <button class="btn btn-outline" onclick="goToStep(0)">← Back</button>
+          <button class="btn btn-primary" onclick="goToStep(2)">Next: All-Staff Competencies →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PANEL 2: ALL-STAFF COMPETENCIES ═══ -->
+    <div class="appraisal-panel" id="apanel-2">
+      <div class="card">
+        <div class="section-banner teal">
+          <div class="section-banner-icon">⭐</div>
+          <div><h3>Section 2 — All-Staff Competencies</h3><p>Rate each competency 1–4 and record evidence from both the employee's self-reflection and the manager's observations.</p></div>
+        </div>
+        <div id="allStaffCompCards"></div>
+        <div class="section-avg" id="allStaffAvgDisplay">
+          <span class="section-avg-label">Section Average:</span>
+          <div class="section-avg-bar"><div class="section-avg-fill" id="allStaffAvgBar" style="width:0%"></div></div>
+          <span class="section-avg-score" id="allStaffAvgScore">—</span>
+        </div>
+        <div class="btn-group" style="margin-top:16px">
+          <button class="btn btn-outline" onclick="goToStep(1)">← Back</button>
+          <button class="btn btn-primary" id="nextFromAllStaff" onclick="goToNextFromAllStaff()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PANEL 3: LEADERSHIP COMPETENCIES (leadership only) ═══ -->
+    <div class="appraisal-panel" id="apanel-3">
+      <div class="card">
+        <div class="section-banner navy">
+          <div class="section-banner-icon">🏛️</div>
+          <div><h3>Section 2B — Leadership Competencies</h3><p>For managers and senior leads only. Rate each leadership competency and record evidence and reflection.</p></div>
+        </div>
+        <div id="leadershipCompCards"></div>
+        <div class="section-avg" id="leadershipAvgDisplay">
+          <span class="section-avg-label">Section Average:</span>
+          <div class="section-avg-bar"><div class="section-avg-fill" id="leadershipAvgBar" style="width:0%"></div></div>
+          <span class="section-avg-score" id="leadershipAvgScore">—</span>
+        </div>
+        <div class="btn-group" style="margin-top:16px">
+          <button class="btn btn-outline" onclick="goToStep(2)">← Back</button>
+          <button class="btn btn-primary" onclick="goToStep(4)">Next: Learning Journey →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PANEL 4: LEARNING JOURNEY ═══ -->
+    <div class="appraisal-panel" id="apanel-4">
+      <div class="card">
+        <div class="section-banner" id="learningBanner" style="background:var(--lm-teal-pale);border:2px solid var(--lm-teal)">
+          <div class="section-banner-icon">🌱</div>
+          <div><h3 id="learningBannerTitle">Section 3 — Learning Journey</h3><p id="learningBannerDesc">Set capability goals for the coming period, with actions, support needed, and timescales.</p></div>
+        </div>
+        <div style="overflow-x:auto;margin-bottom:12px">
+          <table class="learning-table">
+            <thead><tr>
+              <th>Capability / goal</th>
+              <th>Why this matters / desired outcome</th>
+              <th>Actions I will take</th>
+              <th>Support already available</th>
+              <th>Additional support needed</th>
+              <th>By when</th>
+              <th style="width:32px"></th>
+            </tr></thead>
+            <tbody id="learningTableBody"></tbody>
+          </table>
+        </div>
+        <button class="add-btn" onclick="addLearningRow()">＋ Add learning goal</button>
+        <div class="btn-group" style="margin-top:16px">
+          <button class="btn btn-outline" id="backFromLearning" onclick="goBackFromLearning()">← Back</button>
+          <button class="btn btn-primary" onclick="goToStep(5)">Next: Summary &amp; Score →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PANEL 5: SUMMARY & SCORE ═══ -->
+    <div class="appraisal-panel" id="apanel-5">
+      <div class="card">
+        <div class="section-banner coral">
+          <div class="section-banner-icon">📊</div>
+          <div><h3>Section 4 — Overall Summary &amp; Next Steps</h3><p>Summarise performance, agree key strengths and priorities, record employee comments, and confirm the total appraisal score.</p></div>
+        </div>
+
+        <div class="summary-block">
+          <div class="summary-block-head">Overall Performance Summary</div>
+          <textarea id="ap-overallSummary" rows="5" placeholder="Write a balanced, evidence-led summary of overall performance for the review period. Reference the strongest evidence from Sections 1–2. Note what has been delivered well and where the focus should shift for the year ahead..."></textarea>
+        </div>
+        <div class="summary-block">
+          <div class="summary-block-head">Key Strengths to Carry Forward</div>
+          <textarea id="ap-strengths" rows="3" placeholder="List 3–5 specific strengths evidenced across the review period..."></textarea>
+        </div>
+        <div class="summary-block">
+          <div class="summary-block-head">Priority Areas to Strengthen</div>
+          <textarea id="ap-development" rows="3" placeholder="List 2–4 priority development areas, linked to the learning journey goals..."></textarea>
+        </div>
+        <div class="summary-block">
+          <div class="summary-block-head" style="background:var(--lm-teal-dark)">Employee Comments</div>
+          <textarea id="ap-empComments" rows="3" placeholder="Employee's own reflection on the year, any agreements or disagreements with the assessment..."></textarea>
+        </div>
+        <div class="form-row" style="margin-top:14px">
+          <div><label>Agreed Next Review Date</label><input type="date" id="ap-nextReview"></div>
+          <div></div>
+        </div>
+
+        <!-- SCORE DISPLAY -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px" id="scoreSection">
+          <div>
+            <div style="font-family:'Nunito',sans-serif;font-size:0.82rem;font-weight:800;color:var(--lm-navy);margin-bottom:12px">Score Breakdown</div>
+            <div style="background:var(--warm-grey-1);border-radius:var(--r-lg);padding:16px">
+              <div id="scoreBreakdown"></div>
+            </div>
+          </div>
+          <div class="score-display" id="totalScoreDisplay">
+            <div class="score-display-num" id="totalScoreNum">—</div>
+            <div class="score-display-label">Total Appraisal Score (out of 4)</div>
+            <div class="score-display-descriptor" id="totalScoreDescriptor">Complete all sections to see score</div>
+          </div>
+        </div>
+
+        <div class="signature-area" style="margin-top:24px">
+          <div class="signature-box"><div class="signature-label">Line Manager Signature</div><div class="signature-line"></div><div class="signature-label">Date _______________</div></div>
+          <div class="signature-box"><div class="signature-label">Employee Signature</div><div class="signature-line"></div><div class="signature-label">Date _______________</div></div>
+        </div>
+
+        <div class="btn-group" style="margin-top:20px">
+          <button class="btn btn-outline" onclick="goToStep(4)">← Back</button>
+          <button class="btn btn-primary" onclick="saveAppraisal()">💾 Save Appraisal</button>
+          <button class="btn btn-yellow" onclick="submitAppraisalForSignOff()">✉️ Submit for Sign-off</button>
+          <button class="btn btn-outline btn-sm" onclick="printAppraisal()">🖨️ Print</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end appraisalFormWrap -->
+</section>
+
+<!-- ── REPORTING ── -->
+<section class="page" id="page-reporting">
+  <div class="page-header"><div class="page-header-text"><h1>Reporting</h1><p>Organisation-wide performance analytics.</p></div></div>
+  <div class="stats-grid">
+    <div class="stat-card yellow"><div class="stat-value">24</div><div class="stat-label">Goals Set</div><div class="stat-delta">↑ 3 vs last month</div></div>
+    <div class="stat-card teal"><div class="stat-value">18</div><div class="stat-label">PDPs Active</div><div class="stat-delta">75% of workforce</div></div>
+    <div class="stat-card coral"><div class="stat-value">6</div><div class="stat-label">Reviews Due</div><div class="stat-delta">2 overdue</div></div>
+    <div class="stat-card navy"><div class="stat-value">47</div><div class="stat-label">360° Responses</div><div class="stat-delta">This cycle</div></div>
+  </div>
+  <div class="card"><div class="card-title" style="margin-bottom:14px">Review Completion by Department</div><div id="deptChart"></div></div>
+  <div class="card"><div class="card-title" style="margin-bottom:14px">Export Reports</div><div class="btn-group"><button class="btn btn-outline" onclick="toast('Exported','success')">📊 Goals Summary</button><button class="btn btn-outline" onclick="toast('Exported','success')">📋 Review Status</button><button class="btn btn-outline" onclick="toast('Exported','success')">🌱 PDP Progress</button><button class="btn btn-outline" onclick="toast('Exported','success')">🔄 360 Summary</button><button class="btn btn-outline" onclick="toast('Exported','success')">⭐ Competency Heatmap</button></div></div>
+</section>
+
+<!-- ── POWER AUTOMATE ── -->
+<section class="page" id="page-powerautomate">
+  <div class="page-header"><div class="page-header-text"><h1>Automations</h1><p>Power Automate flows for notifications, approvals and reminders.</p></div></div>
+  <div id="paFlows"></div>
+</section>
+
+<!-- ── SETTINGS ── -->
+<section class="page" id="page-settings">
+  <div class="page-header"><div class="page-header-text"><h1>Settings</h1><p>Configure the Performance Hub for your organisation.</p></div></div>
+  <div class="card">
+    <div class="form-section">
+      <div class="form-section-title">🏢 Organisation</div>
+      <div class="form-row"><div><label>Organisation Name</label><input type="text" value="Lively Minds"></div><div><label>Review Period</label><input type="text" value="April 2026 – March 2027"></div></div>
+      <div class="form-row"><div><label>HR System Integration</label><select><option>PeopleHR</option><option>Sage People</option><option>Microsoft HR</option></select></div><div><label>Default Reviewer Assignment</label><select><option>Line Manager</option><option>HR Admin</option><option>Manual</option></select></div></div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">⚡ Power Automate</div>
+      <div class="form-section-desc">Paste the base URL from your Power Automate HTTP trigger. Each flow appends its own event suffix.</div>
+      <div class="form-row full"><div><label>Power Automate Webhook Base URL</label><input type="text" placeholder="https://prod-xx.westeurope.logic.azure.com/workflows/..."></div></div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">📧 Notifications</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <label style="display:flex;gap:10px;font-size:0.85rem;font-weight:600;color:var(--ink);align-items:center"><input type="checkbox" checked> Remind staff 2 weeks before review deadlines</label>
+        <label style="display:flex;gap:10px;font-size:0.85rem;font-weight:600;color:var(--ink);align-items:center"><input type="checkbox" checked> Notify manager when self-assessment submitted</label>
+        <label style="display:flex;gap:10px;font-size:0.85rem;font-weight:600;color:var(--ink);align-items:center"><input type="checkbox" checked> Send 360 deadline reminders (3 days before)</label>
+        <label style="display:flex;gap:10px;font-size:0.85rem;font-weight:600;color:var(--ink);align-items:center"><input type="checkbox"> Weekly digest to HR admin</label>
+        <label style="display:flex;gap:10px;font-size:0.85rem;font-weight:600;color:var(--ink);align-items:center"><input type="checkbox" checked> Teams notifications for overdue actions</label>
+      </div>
+    </div>
+    <div class="form-section" style="border-bottom:none">
+      <div class="form-section-title">🔷 SPFx Deployment</div>
+      <div style="background:var(--warm-grey-1);border-radius:var(--r-md);padding:16px;font-size:0.82rem;line-height:1.9;border:1px solid var(--warm-grey-2)">
+        <b>1. Build the SPFx package:</b><br>
+        <code style="background:var(--lm-navy);color:var(--lm-yellow);padding:2px 8px;border-radius:4px;font-size:0.78rem">cd spfx && npm install && gulp bundle --ship && gulp package-solution --ship</code><br><br>
+        <b>2. Upload to App Catalog:</b> Go to SharePoint Admin Center → App Catalog → Upload <code style="background:var(--warm-grey-2);padding:1px 6px;border-radius:3px">lively-minds-performance-hub.sppkg</code><br><br>
+        <b>3. Add to SharePoint:</b> Edit page → Add web part → search "Performance" → configure in property pane<br><br>
+        <b>4. Add to Teams:</b> Teams Admin Center → Teams Apps → Upload → select same .sppkg → publish to your org<br><br>
+        <b>5. Grant API permissions:</b> SharePoint Admin Center → API Access → approve Microsoft Graph permissions for user profile and calendar
+      </div>
+    </div>
+    <div class="btn-group"><button class="btn btn-primary" onclick="toast('Settings saved ✓','success')">💾 Save Settings</button></div>
+  </div>
+</section>
+
+</main>
+</div><!-- end .app-shell -->
+
+<!-- ══ MODALS ══ -->
+
+<!-- AI Modal -->
+<div class="modal-backdrop" id="aiModal">
+  <div class="modal modal-wide">
+    <div class="modal-title">✨ AI Goal Assistant</div>
+    <div class="form-row full" style="margin-bottom:12px">
+      <div><label>Describe your role and what you want to focus on this year</label>
+      <textarea id="aiPrompt" rows="4" placeholder="e.g. I'm an HR coordinator at a mental health charity. I want to improve my forward planning, communicate more confidently and identify process improvement opportunities..."></textarea></div>
+    </div>
+    <div class="btn-group" style="margin-bottom:16px">
+      <button class="btn btn-primary" onclick="runAIGoalSuggest()">Generate Goal Suggestions</button>
+      <button class="btn btn-outline" onclick="closeModal('aiModal')">Cancel</button>
+    </div>
+    <div id="aiLoading" style="display:none;text-align:center;padding:28px;color:var(--ink-light)">
+      <div style="font-size:2rem;margin-bottom:10px;animation:spin 1.5s linear infinite;display:inline-block">✨</div>
+      <div style="font-weight:700">Generating suggestions…</div>
+      <div style="font-size:0.78rem;margin-top:4px">Claude is crafting SMART goals for your role</div>
+    </div>
+    <div id="aiOutput" style="display:none;background:var(--warm-grey-1);border-radius:var(--r-md);padding:20px;margin-top:4px">
+      <div style="font-size:0.75rem;font-weight:700;color:var(--ink-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Claude's suggestions</div>
+      <div id="aiOutputContent" style="font-size:0.85rem;line-height:1.8;white-space:pre-wrap;color:var(--ink)"></div>
+      <div class="btn-group" style="margin-top:14px">
+        <button class="btn btn-yellow btn-sm" onclick="toast('Goals added to your goal list ✓','success');closeModal(\'aiModal\')">Add these goals</button>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('aiOutput').style.display='none'">Try again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 360 Request Modal -->
+<div class="modal-backdrop" id="modal360">
+  <div class="modal">
+    <div class="modal-title">🔄 Request 360° Feedback</div>
+    <div class="form-section-desc" style="margin-bottom:16px">Nominate colleagues to provide feedback. They'll receive an automated invitation via email and Teams.</div>
+    <div class="form-row"><div><label>Reviewer Email</label><input type="email" id="r360Email" placeholder="colleague@livelyminds.org"></div><div><label>Relationship</label><select id="r360Rel"><option>Peer</option><option>Direct Report</option><option>Manager</option><option>Internal Stakeholder</option><option>External Stakeholder</option></select></div></div>
+    <div class="form-row full"><div><label>Response Deadline</label><input type="date" id="r360Deadline" value="2026-06-30"></div></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:0.84rem;font-weight:600">
+      <input type="checkbox" id="r360Anon" checked>
+      <label for="r360Anon" style="margin:0;font-size:0.84rem;color:var(--ink)">Make this reviewer anonymous</label>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="send360Request()">✉️ Send Request</button>
+      <button class="btn btn-outline" onclick="closeModal('modal360')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Review Form Modal -->
+<div class="modal-backdrop" id="reviewModal">
+  <div class="modal modal-wide">
+    <div class="modal-title" id="reviewModalTitle">Mid-Cycle Review</div>
+    <div id="reviewFormContent"></div>
+    <div class="btn-group" style="margin-top:20px">
+      <button class="btn btn-primary" onclick="submitReview()">✉️ Submit Review</button>
+      <button class="btn btn-outline" onclick="closeModal('reviewModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Give 360 Feedback Modal -->
+<div class="modal-backdrop" id="give360Modal">
+  <div class="modal modal-wide">
+    <div class="modal-title" id="give360Title">Give 360° Feedback</div>
+    <div class="form-section-desc" id="give360Subtitle">Your feedback is anonymous.</div>
+    <div id="give360Form"></div>
+    <div class="btn-group" style="margin-top:20px">
+      <button class="btn btn-primary" onclick="submit360Feedback()">✉️ Submit Feedback</button>
+      <button class="btn btn-outline btn-sm" onclick="toast('Draft saved','success')">💾 Save Draft</button>
+      <button class="btn btn-ghost" onclick="closeModal('give360Modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<style>
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>
+
+<script>
+// ════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════
+const GOALS = [
+  { id:1, title:'Maintain accurate and up-to-date employee records and HR documentation', desc:'Ensure PeopleHR records, contracts, staff files and core HR documentation are accurate, complete and updated in line with agreed deadlines, payroll cut-offs and data protection requirements.', progress:75, status:'on-track' },
+  { id:2, title:'Coordinate recruitment and onboarding processes reliably', desc:'Support recruitment logistics, interview coordination, offer documentation, onboarding checks and new starter administration so that recruitment activity is organised, timely and professionally managed.', progress:60, status:'on-track' },
+  { id:3, title:'Improve forward planning around recurring HR deadlines', desc:'Use a weekly HR planning tracker to anticipate payroll deadlines, contract renewals, probation reviews, leave records and recruitment peaks, reducing last-minute corrections and avoidable delays.', progress:40, status:'at-risk' },
+  { id:4, title:'Respond to HR queries clearly and professionally', desc:'Provide timely, accurate and helpful responses to routine HR queries, escalating more complex issues appropriately and maintaining confidentiality.', progress:80, status:'on-track' },
+  { id:5, title:'Identify recurring process issues and suggest practical improvements', desc:'Track repeated HR queries or process delays and bring at least one improvement suggestion per quarter to the HR team or line manager.', progress:20, status:'at-risk' }
+];
+
+const PDP_MILESTONES = [
+  { date:'Apr–May 2026', text:'Weekly planning check-ins begin', note:'First two months of review period', status:'done' },
+  { date:'July 2026', text:'Initial progress milestone', note:'Evidence of more consistent tracker use and earlier escalation', status:'active' },
+  { date:'September 2026', text:'Sustained evidence checkpoint', note:'Fewer last-minute corrections; manager feedback gathered', status:'pending' },
+  { date:'Mid-Cycle Review', text:'Formal PDP review conversation', note:'Review progress, adjust plan if needed', status:'pending' },
+  { date:'March 2027', text:'Year-end review and PDP sign-off', note:'Full assessment of development progress', status:'pending' },
+];
+
+const COMPETENCIES = [
+  { name:'Thinks Ahead', self:3, mgr:3, peer:2.5, color:'var(--lm-teal)' },
+  { name:'Communicates Clearly', self:3, mgr:4, peer:3.5, color:'var(--lm-yellow-dark)' },
+  { name:'Takes Ownership', self:4, mgr:4, peer:4, color:'var(--lm-mint)' },
+  { name:'Works Collaboratively', self:4, mgr:4, peer:4.5, color:'var(--lm-coral)' },
+  { name:'Delivers Results', self:4, mgr:3, peer:3.5, color:'var(--lm-teal)' },
+  { name:'Develops Others', self:2, mgr:2, peer:2, color:'var(--lm-purple)' },
+  { name:'Acts with Integrity', self:5, mgr:5, peer:5, color:'var(--lm-navy-light)' },
+  { name:'Leads Through Change', self:2, mgr:3, peer:2.5, color:'var(--lm-coral)' },
+];
+
+const TEAM = [
+  { name:'Alex Thompson', role:'HR Coordinator / Band 8', goals:'5/5', pdp:'68%', feedback360:'3/6', review:'Jul 2026', status:'on-track' },
+  { name:'Jamie Okonkwo', role:'HR Assistant / Band 6', goals:'4/5', pdp:'82%', feedback360:'5/5', review:'Jul 2026', status:'on-track' },
+  { name:'Priya Patel', role:'Recruitment Officer / Band 7', goals:'3/5', pdp:'45%', feedback360:'1/4', review:'Aug 2026', status:'at-risk' },
+  { name:'Marcus Williams', role:'HR Admin / Band 5', goals:'0/5', pdp:'—', feedback360:'—', review:'Overdue', status:'no-goals' },
+  { name:'Chloe Barnes', role:'L&D Coordinator / Band 7', goals:'5/5', pdp:'91%', feedback360:'4/5', review:'Jul 2026', status:'review-due' },
+];
+
+const REVIEWERS_360 = [
+  { name:'Sarah Chen', role:'Line Manager', rel:'Manager', color:'var(--lm-navy)', initials:'SC', status:'submitted' },
+  { name:'Jamie Okonkwo', role:'HR Assistant', rel:'Peer', color:'var(--lm-teal-dark)', initials:'JO', status:'submitted' },
+  { name:'Priya Patel', role:'Recruitment Officer', rel:'Peer', color:'var(--lm-coral)', initials:'PP', status:'submitted' },
+  { name:'Anonymous', role:'Direct Report', rel:'Direct Report', color:'var(--lm-mint)', initials:'DR', status:'pending' },
+  { name:'Anonymous', role:'Internal Stakeholder', rel:'Stakeholder', color:'var(--lm-purple)', initials:'IS', status:'pending' },
+  { name:'Anonymous', role:'Internal Stakeholder', rel:'Stakeholder', color:'var(--lm-yellow-dark)', initials:'IS', status:'pending' },
+];
+
+const GIVE_FEEDBACK = [
+  { name:'Jamie Okonkwo', role:'HR Assistant', cycle:'Apr–Jun 2026', deadline:'30 Jun 2026', anon:true },
+  { name:'Priya Patel', role:'Recruitment Officer', cycle:'Apr–Jun 2026', deadline:'30 Jun 2026', anon:true },
+  { name:'Sarah Chen', role:'Line Manager', cycle:'Apr–Jun 2026', deadline:'30 Jun 2026', anon:false },
+];
+
+const FEEDBACK_COMMENTS = [
+  { rel:'Peer', text:'Alex is always reliable and follows through on commitments. I know if I pass something over, it will be handled properly.' },
+  { rel:'Manager', text:'Strong technical HR knowledge and a genuine willingness to learn. The main development area is becoming more proactive — Alex tends to wait to be asked rather than anticipating what\'s needed.' },
+  { rel:'Direct Report', text:'Alex is approachable and explains things clearly. Supportive when I have questions about processes.' },
+];
+
+const PA_FLOWS = [
+  { name:'Goals Submitted for Approval', trigger:'HTTP webhook', desc:'Notifies the line manager via Teams + email when an employee submits goals. Creates a Planner approval task.', event:'goals-submitted', status:'active', lastRun:'2 days ago' },
+  { name:'Goals Approved / Rejected', trigger:'HTTP webhook', desc:'Notifies the employee when their manager approves or rejects goals. Logs outcome to SharePoint audit list.', event:'goals-approved', status:'active', lastRun:'2 days ago' },
+  { name:'Review Scheduled', trigger:'HTTP webhook', desc:'Creates a calendar invite in Outlook for both employee and reviewer. Sends Teams notification with self-assessment link.', event:'review-scheduled', status:'active', lastRun:'1 week ago' },
+  { name:'360° Feedback Request', trigger:'HTTP webhook', desc:'Sends personalised invitation emails and Teams messages to each nominated 360 reviewer. Schedules a 3-day deadline reminder.', event:'360-request-sent', status:'active', lastRun:'4 days ago' },
+  { name:'360° Feedback Submitted', trigger:'HTTP webhook', desc:'Notifies the subject that a new anonymous response has been added (count only, no details). Prompts manager to check response progress.', event:'360-feedback-submitted', status:'active', lastRun:'1 day ago' },
+  { name:'Overdue Action Reminder', trigger:'Scheduled (daily 08:00)', desc:'Checks SharePoint daily for draft goals, overdue PDPs and missed review preparation. Sends nudge messages via Teams.', event:'overdue-action-reminder', status:'active', lastRun:'Today' },
+  { name:'Welcome New Cycle', trigger:'Scheduled (annual)', desc:'Sent to all staff at the start of each review period. Links to the hub with a personalised message about the upcoming year.', event:'welcome-new-cycle', status:'active', lastRun:'Apr 2026' },
+];
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+// ════════════════════════════════════════════════════════════════════════════
+// MICROSOFT 365 IDENTITY & GRAPH INTEGRATION
+// ════════════════════════════════════════════════════════════════════════════
+//
+// SETUP INSTRUCTIONS (one-time, done by IT admin):
+//
+// 1. Go to portal.azure.com → Azure Active Directory → App registrations → New registration
+//    Name: "Lively Minds Performance Hub"
+//    Supported account types: Accounts in this organisational directory only
+//    Redirect URI: Single-page application (SPA) → paste this file's hosted URL
+//
+// 2. After registering, note the Application (client) ID and Directory (tenant) ID
+//    Paste them into M365_CONFIG below.
+//
+// 3. Under API permissions → Add: Microsoft Graph → Delegated →
+//    - User.Read            (read signed-in user's profile)
+//    - User.Read.All        (look up manager and colleagues)
+//    - Sites.ReadWrite.All  (read/write SharePoint lists)
+//    - Mail.Send            (send notification emails — OR use Power Automate instead)
+//    → Click "Grant admin consent"
+//
+// 4. Host this HTML file on SharePoint (Site Assets) or Azure Static Web Apps.
+//    The redirect URI must exactly match the hosted URL.
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+const M365_CONFIG = {
+  // ★ REPLACE THESE TWO VALUES WITH YOUR OWN ★
+  clientId:  'YOUR_APP_CLIENT_ID',          // From Azure App Registration
+  tenantId:  'YOUR_TENANT_ID',              // From Azure Active Directory overview
+
+  // SharePoint site where your PerfHub_ lists live
+  // e.g. 'https://livelyminds.sharepoint.com/sites/HR'
+  sharepointSite: 'YOUR_SHAREPOINT_SITE_URL',
+
+  // Power Automate HTTP trigger base URL (from flow-01-goals-submitted)
+  // Leave blank to skip — emails will fall back to mailto: links
+  powerAutomateUrl: 'YOUR_POWER_AUTOMATE_WEBHOOK_URL',
+
+  // Set true once you've completed Azure App Registration setup above
+  // While false the app runs in demo mode with placeholder data
+  enabled: false,
+};
+
+// Runtime state — populated on login
+const M365 = {
+  accessToken:    null,
+  currentUser:    null,   // { displayName, email, jobTitle, id }
+  supervisorUser: null,   // { displayName, email, id }
+  isAuthenticated: false,
+};
+
+// ── MSAL (Microsoft Authentication Library) ──────────────────────────────────
+// Loaded from CDN only when M365_CONFIG.enabled = true
+
+async function loadMSAL() {
+  return new Promise((resolve, reject) => {
+    if (window.msal) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/microsoft-authentication-library/3.11.0/msal-browser.min.js';
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('Failed to load MSAL library'));
+    document.head.appendChild(s);
+  });
+}
+
+async function initM365Auth() {
+  if (!M365_CONFIG.enabled) {
+    console.info('[M365] Running in demo mode — set M365_CONFIG.enabled=true after Azure setup');
+    return false;
+  }
+  try {
+    await loadMSAL();
+    window._msalApp = new window.msal.PublicClientApplication({
+      auth: {
+        clientId:    M365_CONFIG.clientId,
+        authority:   `https://login.microsoftonline.com/${M365_CONFIG.tenantId}`,
+        redirectUri: window.location.href.split('?')[0],
+      },
+      cache: { cacheLocation: 'sessionStorage', storeAuthStateInCookie: false },
+    });
+    await window._msalApp.initialize();
+
+    // Try silent sign-in first (already logged into browser)
+    const accounts = window._msalApp.getAllAccounts();
+    if (accounts.length > 0) {
+      const result = await window._msalApp.acquireTokenSilent({
+        scopes: ['User.Read', 'User.Read.All', 'Sites.ReadWrite.All'],
+        account: accounts[0],
+      });
+      M365.accessToken = result.accessToken;
+      M365.isAuthenticated = true;
+      return true;
+    }
+
+    // Otherwise show popup login
+    const result = await window._msalApp.loginPopup({
+      scopes: ['User.Read', 'User.Read.All', 'Sites.ReadWrite.All'],
+    });
+    M365.accessToken = result.accessToken;
+    M365.isAuthenticated = true;
+    return true;
+
+  } catch (err) {
+    console.warn('[M365] Auth failed, falling back to demo mode:', err.message);
+    return false;
+  }
+}
+
+// ── MICROSOFT GRAPH CALLS ────────────────────────────────────────────────────
+
+async function graphGet(endpoint) {
+  if (!M365.accessToken) throw new Error('No access token');
+  const resp = await fetch(`https://graph.microsoft.com/v1.0${endpoint}`, {
+    headers: { Authorization: `Bearer ${M365.accessToken}` }
+  });
+  if (!resp.ok) throw new Error(`Graph ${endpoint} → ${resp.status} ${resp.statusText}`);
+  return resp.json();
+}
+
+async function graphPost(endpoint, body) {
+  if (!M365.accessToken) throw new Error('No access token');
+  const resp = await fetch(`https://graph.microsoft.com/v1.0${endpoint}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${M365.accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+  if (!resp.ok) {
+    const err = await resp.text();
+    throw new Error(`Graph POST ${endpoint} → ${resp.status}: ${err}`);
+  }
+  return resp.json();
+}
+
+// Fetch the signed-in user's own profile
+async function fetchCurrentUser() {
+  const data = await graphGet('/me?$select=displayName,mail,userPrincipalName,jobTitle,id,department');
+  return {
+    id:          data.id,
+    displayName: data.displayName || '',
+    email:       data.mail || data.userPrincipalName || '',
+    jobTitle:    data.jobTitle || '',
+    department:  data.department || '',
+  };
+}
+
+// Fetch the signed-in user's manager from AAD
+async function fetchManagerForUser(userId) {
+  try {
+    const data = await graphGet(`/users/${userId}/manager?$select=displayName,mail,userPrincipalName,jobTitle,id`);
+    return {
+      id:          data.id,
+      displayName: data.displayName || '',
+      email:       data.mail || data.userPrincipalName || '',
+      jobTitle:    data.jobTitle || '',
+    };
+  } catch (err) {
+    console.warn('[M365] Could not fetch manager:', err.message);
+    return null;
+  }
+}
+
+// Look up any user by email (for manual supervisor override)
+async function fetchUserByEmail(email) {
+  try {
+    const data = await graphGet(`/users/${encodeURIComponent(email)}?$select=displayName,mail,userPrincipalName,jobTitle,id`);
+    return {
+      id:          data.id,
+      displayName: data.displayName || '',
+      email:       data.mail || data.userPrincipalName || '',
+      jobTitle:    data.jobTitle || '',
+    };
+  } catch (err) {
+    console.warn('[M365] Could not find user:', email, err.message);
+    return null;
+  }
+}
+
+// ── SHAREPOINT LIST LOOKUP ───────────────────────────────────────────────────
+// Reads the PerfHub_Goals list to check for existing supervisor assignments
+// Falls back to AAD manager if no list entry found
+
+async function fetchSupervisorFromSharePoint(employeeEmail) {
+  if (!M365_CONFIG.sharepointSite) return null;
+  try {
+    // Encode site URL for Graph
+    const siteHost = new URL(M365_CONFIG.sharepointSite).hostname;
+    const sitePath = new URL(M365_CONFIG.sharepointSite).pathname;
+    const siteData = await graphGet(`/sites/${siteHost}:${sitePath}`);
+    const siteId = siteData.id;
+
+    // Query PerfHub_Goals list for this employee's manager email
+    const items = await graphGet(
+      `/sites/${siteId}/lists/PerfHub_Goals/items?$filter=fields/EmployeeEmail eq '${employeeEmail}'&$select=fields&$top=1`
+    );
+    if (items.value?.length > 0) {
+      const managerEmail = items.value[0].fields?.ManagerEmail;
+      if (managerEmail) return fetchUserByEmail(managerEmail);
+    }
+    return null;
+  } catch (err) {
+    console.warn('[M365] SharePoint lookup failed, will use AAD manager:', err.message);
+    return null;
+  }
+}
+
+// ── SEND EMAIL VIA GRAPH (Mail.Send permission required) ─────────────────────
+
+async function sendEmailViaGraph(toEmail, toName, subject, bodyHtml) {
+  await graphPost('/me/sendMail', {
+    message: {
+      subject,
+      body: { contentType: 'HTML', content: bodyHtml },
+      toRecipients: [{ emailAddress: { address: toEmail, name: toName } }],
+    },
+    saveToSentItems: true,
+  });
+}
+
+// ── POWER AUTOMATE TRIGGER ───────────────────────────────────────────────────
+
+async function triggerPowerAutomateFlow(eventType, payload) {
+  if (!M365_CONFIG.powerAutomateUrl) return false;
+  const url = M365_CONFIG.powerAutomateUrl.replace(/\/$/, '') + '/triggers/' + eventType;
+  try {
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event: eventType, ...payload, triggeredAt: new Date().toISOString() }),
+    });
+    return resp.ok;
+  } catch (err) {
+    console.warn('[PowerAutomate] Trigger failed:', err.message);
+    return false;
+  }
+}
+
+// ── SAVE TO SHAREPOINT LIST ──────────────────────────────────────────────────
+
+async function saveGoalsToSharePoint(employeeEmail, supervisorEmail, goalsData) {
+  if (!M365_CONFIG.sharepointSite || !M365.accessToken) return false;
+  try {
+    const siteHost = new URL(M365_CONFIG.sharepointSite).hostname;
+    const sitePath = new URL(M365_CONFIG.sharepointSite).pathname;
+    const siteData = await graphGet(`/sites/${siteHost}:${sitePath}`);
+    const siteId = siteData.id;
+
+    for (const goal of goalsData) {
+      await graphPost(`/sites/${siteId}/lists/PerfHub_Goals/items`, {
+        fields: {
+          Title:            goal.title,
+          EmployeeEmail:    employeeEmail,
+          ManagerEmail:     supervisorEmail,
+          ReviewPeriod:     'April 2026 – March 2027',
+          GoalNumber:       goal.id,
+          GoalDescription:  goal.desc,
+          ProgressPercent:  goal.progress,
+          GoalStatus:       goal.status === 'on-track' ? 'On Track' : goal.status === 'at-risk' ? 'At Risk' : goal.status === 'complete' ? 'Complete' : 'Not Started',
+          ApprovalStatus:   'Submitted',
+        }
+      });
+    }
+    return true;
+  } catch (err) {
+    console.warn('[SharePoint] Save failed:', err.message);
+    return false;
+  }
+}
+
+// ── UI HELPERS ───────────────────────────────────────────────────────────────
+
+function showUserProfile(user) {
+  if (!user) return;
+  const initials = user.displayName.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('topbarUser').textContent  = user.displayName;
+  document.getElementById('topbarAvatar').textContent = initials;
+  document.getElementById('dashName').textContent    = user.displayName.split(' ')[0];
+
+  // Auto-fill appraisal form employee fields
+  const nameEl = document.getElementById('ap-name');
+  const roleEl = document.getElementById('ap-role');
+  if (nameEl && !nameEl.value || nameEl.value === 'Illustrative Postholder') {
+    nameEl.value = user.displayName;
+  }
+  if (roleEl && !roleEl.value) {
+    roleEl.value = user.jobTitle || '';
+  }
+}
+
+function showSupervisorProfile(supervisor) {
+  if (!supervisor) return;
+  // Auto-fill supervisor fields wherever they appear
+  const reviewerEl = document.getElementById('ap-reviewer');
+  if (reviewerEl && !reviewerEl.value) {
+    reviewerEl.value = supervisor.displayName;
+  }
+
+  // Show the resolved supervisor bar
+  const bar = document.getElementById('supervisorResolvedBar');
+  if (bar) {
+    bar.style.display = 'flex';
+    document.getElementById('supervisorResolvedName').textContent  = supervisor.displayName;
+    document.getElementById('supervisorResolvedEmail').textContent = supervisor.email;
+    document.getElementById('supervisorResolvedRole').textContent  = supervisor.jobTitle || 'Line Manager';
+    // Avatar initials
+    const av = document.getElementById('supervisorAvatar');
+    if (av) av.textContent = supervisor.displayName.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+    // Hide manual entry
+    const manual = document.getElementById('supervisorManualEntry');
+    if (manual) manual.style.display = 'none';
+  }
+}
+
+function overrideSupervisor() {
+  M365.supervisorUser = null;
+  const bar    = document.getElementById('supervisorResolvedBar');
+  const manual = document.getElementById('supervisorManualEntry');
+  if (bar)    bar.style.display    = 'none';
+  if (manual) manual.style.display = '';
+  document.getElementById('supervisorEmailInput').value = '';
+  document.getElementById('supervisorEmailInput').focus();
+}
+
+async function lookupSupervisorManually() {
+  const email  = document.getElementById('supervisorEmailInput').value.trim();
+  const status = document.getElementById('supervisorLookupStatus');
+  if (!email) { status.textContent = 'Please enter an email address.'; status.style.color='var(--lm-coral)'; return; }
+
+  status.textContent = `Looking up ${email} in your tenant…`;
+  status.style.color = 'var(--ink-light)';
+
+  if (!M365_CONFIG.enabled || !M365.isAuthenticated) {
+    // Demo mode — accept any email
+    M365.supervisorUser = { displayName: email.split('@')[0], email, jobTitle: 'Line Manager', id:'' };
+    showSupervisorProfile(M365.supervisorUser);
+    const reviewerEl = document.getElementById('ap-reviewer');
+    if (reviewerEl) reviewerEl.value = M365.supervisorUser.displayName;
+    status.textContent = '(Demo mode) Supervisor set. Connect to M365 for real lookup.';
+    status.style.color = 'var(--lm-yellow-dark)';
+    return;
+  }
+
+  try {
+    const user = await fetchUserByEmail(email);
+    if (user) {
+      M365.supervisorUser = user;
+      showSupervisorProfile(user);
+      const reviewerEl = document.getElementById('ap-reviewer');
+      if (reviewerEl) reviewerEl.value = user.displayName;
+      updateAuthStatusBar('connected');
+      toast(`Supervisor confirmed: ${user.displayName}`, 'success');
+    } else {
+      status.textContent = `No account found for ${email} in your tenant. Check the address and try again.`;
+      status.style.color = 'var(--lm-coral)';
+    }
+  } catch(err) {
+    status.textContent = `Lookup failed: ${err.message}`;
+    status.style.color = 'var(--lm-coral)';
+  }
+}
+
+function updateAuthStatusBar(state) {
+  const bar = document.getElementById('m365StatusBar');
+  if (!bar) return;
+  const states = {
+    loading:         { bg:'rgba(30,45,90,0.08)', color:'var(--lm-navy)',      icon:'⏳', text:'Connecting to Microsoft 365…' },
+    connected:       { bg:'var(--lm-teal-pale)',  color:'var(--lm-teal-dark)', icon:'✓',  text:'Connected to Microsoft 365 — user and supervisor loaded from your tenant' },
+    supervisor_only: { bg:'var(--lm-yellow-pale)',color:'var(--lm-yellow-dark)',icon:'⚠', text:'Profile loaded but supervisor not found in AAD — please enter manually below' },
+    demo:            { bg:'var(--warm-grey-1)',    color:'var(--ink-light)',    icon:'ℹ',  text:'Demo mode — add your Azure App Registration details to M365_CONFIG to connect live data' },
+    error:           { bg:'var(--lm-coral-pale)',  color:'var(--lm-coral-dark)',icon:'✕',  text:'Could not connect to Microsoft 365 — check config or contact IT' },
+  };
+  const s = states[state] || states.demo;
+  bar.style.cssText = `display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--r-md);background:${s.bg};border:1px solid ${s.color};margin-bottom:20px;font-size:0.82rem;font-weight:600;color:${s.color}`;
+  bar.innerHTML = `<span style="font-size:1rem">${s.icon}</span><span>${s.text}</span>`;
+}
+
+// ── MAIN INIT ────────────────────────────────────────────────────────────────
+
+window.addEventListener('DOMContentLoaded', async () => {
+  document.getElementById('dashDate').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  renderGoals();
+  renderPDPTimeline();
+  renderTeam(TEAM);
+  renderReviewerGrid();
+  renderGiveFeedback();
+  renderResultsComp();
+  renderFeedbackComments();
+  renderCompetencies();
+  renderDeptChart();
+  renderPAFlows();
+  renderSelfAssessGoals();
+
+  // ── Attempt M365 auth and profile resolution ──
+  updateAuthStatusBar('loading');
+  try {
+    const authed = await initM365Auth();
+    if (authed) {
+      // 1. Fetch current user
+      const user = await fetchCurrentUser();
+      M365.currentUser = user;
+      showUserProfile(user);
+
+      // 2. Try SharePoint list first, then fall back to AAD manager
+      let supervisor = await fetchSupervisorFromSharePoint(user.email);
+      if (!supervisor) supervisor = await fetchManagerForUser(user.id);
+      M365.supervisorUser = supervisor;
+
+      if (supervisor) {
+        showSupervisorProfile(supervisor);
+        updateAuthStatusBar('connected');
+        toast(`Welcome ${user.displayName.split(' ')[0]} — supervisor resolved: ${supervisor.displayName}`, 'success');
+      } else {
+        updateAuthStatusBar('supervisor_only');
+        toast('Profile loaded — please confirm your supervisor below', 'warning');
+      }
+    } else {
+      updateAuthStatusBar('demo');
+    }
+  } catch (err) {
+    console.error('[M365 Init]', err);
+    updateAuthStatusBar('error');
+  }
+});
+
+// ════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════
+function navigate(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('page-' + el.dataset.page).classList.add('active');
+}
+let managerMode = false;
+function toggleRole() {
+  managerMode = !managerMode;
+  document.getElementById('roleToggle').textContent = managerMode ? '← My View' : 'Manager View';
+  toast(managerMode ? 'Switched to Manager View' : 'Switched to My View');
+}
+
+// ════════════════════════════════════════════
+// GOALS
+// ════════════════════════════════════════════
+function renderGoals() {
+  const c = document.getElementById('goalsContainer');
+  c.innerHTML = '';
+  GOALS.forEach((g,i) => {
+    const sColor = {'on-track':'badge-green','at-risk':'badge-yellow','not-started':'badge-grey','complete':'badge-navy'}[g.status]||'badge-grey';
+    const sLabel = {'on-track':'On Track','at-risk':'At Risk','not-started':'Not Started','complete':'Complete'}[g.status]||g.status;
+    const div = document.createElement('div');
+    div.className = 'goal-card';
+    div.id = 'gc'+g.id;
+    div.innerHTML = `
+      <div class="goal-card-header" onclick="toggleGoal(${g.id})">
+        <div class="goal-num">${i+1}</div>
+        <div style="flex:1;font-size:0.88rem;font-weight:700;color:var(--lm-navy)">${g.title}</div>
+        <span class="badge ${sColor}">${sLabel}</span>
+        <span style="color:var(--ink-light);margin-left:8px;font-size:0.9rem">▾</span>
+      </div>
+      <div class="goal-card-body">
+        <label>Description</label>
+        <textarea rows="3" onchange="GOALS.find(x=>x.id==${g.id}).desc=this.value">${g.desc}</textarea>
+        <div style="margin-top:12px">
+          <label>Progress — <b id="gp${g.id}">${g.progress}%</b></label>
+          <div class="progress-track"><div class="progress-fill" id="gpf${g.id}" style="width:${g.progress}%"></div></div>
+          <input type="range" min="0" max="100" value="${g.progress}" style="width:100%;margin-top:6px" oninput="updProg(${g.id},this.value)">
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+          <select onchange="GOALS.find(x=>x.id==${g.id}).status=this.value" style="width:auto">
+            ${['not-started','on-track','at-risk','complete'].map(s=>`<option value="${s}" ${g.status===s?'selected':''}>${{'not-started':'Not Started','on-track':'On Track','at-risk':'At Risk','complete':'Complete'}[s]}</option>`).join('')}
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="removeGoal(${g.id})">🗑</button>
+        </div>
+      </div>`;
+    c.appendChild(div);
+  });
+}
+function toggleGoal(id) { document.getElementById('gc'+id).classList.toggle('open'); }
+function updProg(id,v) { GOALS.find(x=>x.id===id).progress=+v; document.getElementById('gpf'+id).style.width=v+'%'; document.getElementById('gp'+id).textContent=v+'%'; }
+function removeGoal(id) { GOALS.splice(GOALS.findIndex(x=>x.id===id),1); renderGoals(); toast('Goal removed'); }
+function addNewGoal() { if(GOALS.length>=5){toast('Maximum 5 goals','error');return;} GOALS.push({id:Date.now(),title:'New Goal',desc:'',progress:0,status:'not-started'}); renderGoals(); }
+function saveGoals() { toast('Goals saved ✓','success'); }
+function exportGoals() { toast('Exporting to Word document…'); }
+
+async function submitForApproval() {
+  // ── Resolve employee and supervisor ──────────────────────────────────────
+  const employeeName  = M365.currentUser?.displayName || document.getElementById('ap-name')?.value || 'Employee';
+  const employeeEmail = M365.currentUser?.email || '';
+  const supervisor    = M365.supervisorUser;
+
+  // If no supervisor resolved yet, prompt
+  if (!supervisor && M365_CONFIG.enabled) {
+    const manualEmail = prompt('Supervisor email not auto-detected.\nPlease enter your supervisor\'s email address:');
+    if (!manualEmail) { toast('Submission cancelled — supervisor email required', 'error'); return; }
+    updateAuthStatusBar('loading');
+    const looked = await fetchUserByEmail(manualEmail.trim());
+    if (looked) {
+      M365.supervisorUser = looked;
+      showSupervisorProfile(looked);
+      updateAuthStatusBar('connected');
+    } else {
+      toast(`Could not find ${manualEmail} in your tenant — check the address`, 'error');
+      return;
+    }
+  }
+
+  const supervisorName  = M365.supervisorUser?.displayName || 'your supervisor';
+  const supervisorEmail = M365.supervisorUser?.email       || '';
+
+  // Show sending state
+  toast('Submitting goals…');
+
+  let savedToSP  = false;
+  let emailSent  = false;
+  let flowFired  = false;
+
+  // ── 1. Save goals to SharePoint PerfHub_Goals list ───────────────────────
+  if (M365_CONFIG.enabled && M365.isAuthenticated && employeeEmail) {
+    savedToSP = await saveGoalsToSharePoint(employeeEmail, supervisorEmail, GOALS);
+  }
+
+  // ── 2a. Trigger Power Automate flow (preferred — handles Teams + email) ──
+  if (M365_CONFIG.powerAutomateUrl) {
+    flowFired = await triggerPowerAutomateFlow('goals-submitted', {
+      subjectName:   employeeName,
+      subjectEmail:  employeeEmail,
+      managerName:   supervisorName,
+      managerEmail:  supervisorEmail,
+      goalCount:     GOALS.length,
+      reviewPeriod:  'April 2026 – March 2027',
+    });
+  }
+
+  // ── 2b. Send email directly via Graph if no Power Automate URL set ────────
+  if (!flowFired && M365_CONFIG.enabled && M365.isAuthenticated && supervisorEmail) {
+    try {
+      const emailBody = buildApprovalEmailHtml(employeeName, employeeEmail, GOALS);
+      await sendEmailViaGraph(supervisorEmail, supervisorName, `Action required: ${employeeName} has submitted performance goals for approval`, emailBody);
+      emailSent = true;
+    } catch (err) {
+      console.warn('[Email] Graph send failed:', err.message);
+    }
+  }
+
+  // ── 2c. Mailto fallback (demo mode or no Graph permission) ───────────────
+  if (!flowFired && !emailSent && supervisorEmail) {
+    const subject = encodeURIComponent(`Action required: ${employeeName} has submitted performance goals`);
+    const body    = encodeURIComponent(
+      `Dear ${supervisorName},\n\n${employeeName} has submitted their performance goals for the current review period (April 2026 – March 2027) and they are awaiting your approval.\n\nPlease log in to the Lively Minds Performance Hub to review and approve them.\n\nGoals submitted: ${GOALS.length}\n\nKind regards,\nLively Minds Performance Hub`
+    );
+    window.open(`mailto:${supervisorEmail}?subject=${subject}&body=${body}`);
+    emailSent = true;
+  }
+
+  // ── Show confirmation ────────────────────────────────────────────────────
+  const method = flowFired ? 'Teams + email via Power Automate' : emailSent ? 'email' : 'pending (no supervisor email)';
+  toast(`Goals submitted to ${supervisorName} via ${method} ✓`, 'success');
+
+  // ── Update submission badge on dashboard ─────────────────────────────────
+  showSubmissionConfirmation(supervisorName, supervisorEmail, savedToSP, flowFired || emailSent);
+}
+
+// ════════════════════════════════════════════
+// PDP
+// ════════════════════════════════════════════
+function renderPDPTimeline() {
+  document.getElementById('pdpTimeline').innerHTML = PDP_MILESTONES.map(m=>`
+    <div class="pdp-milestone ${m.status}"><div class="pdp-dot"></div>
+      <div class="pdp-date">${m.date}</div>
+      <div class="pdp-text">${m.text}</div>
+      <div class="pdp-note">${m.note}</div>
+    </div>`).join('');
+}
+function addMilestone() { PDP_MILESTONES.push({date:'New Date',text:'New Milestone',note:'Add details',status:'pending'}); renderPDPTimeline(); toast('Milestone added'); }
+function savePDP() { toast('PDP saved ✓','success'); }
+function addLearningActivity() {
+  const tb = document.getElementById('learningLogBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td><input type="text" placeholder="Activity name" style="border:none;background:none;width:100%"></td><td><span class="badge badge-grey">Other</span></td><td>TBC</td><td><span class="badge badge-grey">Planned</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td>';
+  tb.appendChild(tr);
+}
+
+// ════════════════════════════════════════════
+// SELF ASSESS
+// ════════════════════════════════════════════
+function renderSelfAssessGoals() {
+  const c = document.getElementById('selfAssessGoals');
+  c.innerHTML = GOALS.map((g,i) => `
+    <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--warm-grey-2)">
+      <div style="font-weight:700;font-size:0.87rem;margin-bottom:8px;color:var(--lm-navy)">Goal ${i+1}: ${g.title}</div>
+      <label>Progress and evidence</label>
+      <textarea rows="2" placeholder="Describe your progress and key achievements against this goal..."></textarea>
+      <div style="margin-top:8px"><label>Self-rating</label>
+      <div class="rating-stars">${[1,2,3,4,5].map(n=>`<button class="star-btn" onclick="pickStar(this)">${n}</button>`).join('')}</div></div>
+    </div>`).join('');
+}
+function pickStar(btn) {
+  btn.closest('.rating-stars').querySelectorAll('.star-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ════════════════════════════════════════════
+// 360 FEEDBACK
+// ════════════════════════════════════════════
+function renderReviewerGrid() {
+  document.getElementById('reviewerGrid').innerHTML = REVIEWERS_360.map((r,i) => `
+    <div class="reviewer-card ${r.status}">
+      ${r.status==='submitted'?`<div class="submitted-tick">✓</div>`:`<span class="reviewer-status badge badge-yellow">Pending</span>`}
+      <div class="reviewer-avatar" style="background:${r.color}">${r.initials}</div>
+      <div class="reviewer-name">${r.name}</div>
+      <div class="reviewer-role">${r.role}</div>
+      <div style="margin-top:6px"><span class="badge badge-grey" style="font-size:0.65rem">${r.rel}</span></div>
+    </div>`).join('');
+}
+
+function renderGiveFeedback() {
+  const c = document.getElementById('giveList');
+  c.innerHTML = GIVE_FEEDBACK.map((f,i) => `
+    <div class="card">
+      <div class="flex-between">
+        <div>
+          <div class="card-title">${f.name}</div>
+          <div class="card-subtitle">${f.role} · Cycle: ${f.cycle} · Deadline: ${f.deadline} · ${f.anon?'Anonymous':'Not anonymous'}</div>
+        </div>
+        <button class="btn btn-yellow" onclick="openGive360('${f.name}','${f.role}',${f.anon})">Give Feedback</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderResultsComp() {
+  const c = document.getElementById('resultsCompChart');
+  const colors = ['var(--lm-teal)','var(--lm-yellow-dark)','var(--lm-mint)','var(--lm-coral)','var(--lm-teal)','var(--lm-purple)','var(--lm-navy-light)','var(--lm-coral)'];
+  c.innerHTML = COMPETENCIES.slice(0,6).map((comp,i) => {
+    const avg = ((comp.self + comp.mgr + comp.peer) / 3).toFixed(1);
+    return `<div class="comp-row">
+      <div class="comp-name">${comp.name}</div>
+      <div class="comp-bar-wrap">
+        <div class="comp-bar"><div class="comp-fill" style="width:${avg*20}%;background:${colors[i]}"></div></div>
+      </div>
+      <div class="comp-score">${avg}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderFeedbackComments() {
+  const c = document.getElementById('feedbackComments');
+  c.innerHTML = FEEDBACK_COMMENTS.map(fc => `
+    <div style="margin-bottom:10px;padding:12px 14px;background:var(--warm-grey-1);border-radius:var(--r-md);font-size:0.83rem;line-height:1.6">
+      <div style="font-size:0.72rem;font-weight:700;color:var(--ink-light);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">${fc.rel}</div>
+      "${fc.text}"
+    </div>`).join('');
+}
+
+function open360RequestModal() { document.getElementById('modal360').classList.add('open'); }
+function send360Request() {
+  const email = document.getElementById('r360Email').value;
+  if(!email) { toast('Please enter an email address','error'); return; }
+  REVIEWERS_360.push({ name:email.split('@')[0], role:'Invited', rel:document.getElementById('r360Rel').value, color:'var(--lm-navy-light)', initials:email.substring(0,2).toUpperCase(), status:'pending' });
+  renderReviewerGrid();
+  closeModal('modal360');
+  toast(`Request sent to ${email}. Teams notification triggered ✓`,'success');
+  document.getElementById('badge360').textContent = REVIEWERS_360.filter(r=>r.status==='pending').length;
+}
+
+function openGive360(name, role, anon) {
+  document.getElementById('give360Title').textContent = `Give Feedback — ${name}`;
+  document.getElementById('give360Subtitle').textContent = `${role} · ${anon?'Your response will be anonymous.':'This response is attributed to you.'}`;
+  document.getElementById('give360Form').innerHTML = `
+    <div style="margin-bottom:16px">
+      <div style="font-size:0.82rem;font-weight:700;color:var(--lm-navy);margin-bottom:12px">Rate each competency (1 = needs development, 5 = role model)</div>
+      ${COMPETENCIES.slice(0,5).map(comp => `
+        <div class="comp-row" style="margin-bottom:10px">
+          <div class="comp-name">${comp.name}</div>
+          <div class="rating-stars">${[1,2,3,4,5].map(n=>`<button class="star-btn" onclick="pickStar(this)">${n}</button>`).join('')}</div>
+        </div>`).join('')}
+    </div>
+    <div class="form-row full"><div><label>Key strengths you've observed</label><textarea rows="3" placeholder="What does ${name} do particularly well? Give specific examples where possible..."></textarea></div></div>
+    <div class="form-row full"><div><label>Areas for development</label><textarea rows="3" placeholder="Where could ${name} improve or develop further? Be constructive..."></textarea></div></div>
+    <div class="form-row full"><div><label>Overall impact (what difference does ${name} make?)</label><textarea rows="3" placeholder="How does ${name}'s work contribute to the team and organisation?"></textarea></div></div>`;
+  document.getElementById('give360Modal').classList.add('open');
+}
+function submit360Feedback() { closeModal('give360Modal'); toast('360° feedback submitted anonymously ✓','success'); }
+
+// ════════════════════════════════════════════
+// TEAM
+// ════════════════════════════════════════════
+function renderTeam(data) {
+  const sMap = {'on-track':'badge-green','at-risk':'badge-yellow','review-due':'badge-navy','no-goals':'badge-coral'};
+  const lMap = {'on-track':'On Track','at-risk':'At Risk','review-due':'Review Due','no-goals':'No Goals'};
+  document.getElementById('teamTableBody').innerHTML = data.map(m => `
+    <tr>
+      <td><div class="staff-name">${m.name}</div></td>
+      <td><div class="staff-role">${m.role}</div></td>
+      <td>${m.goals}</td>
+      <td>${m.pdp}</td>
+      <td>${m.feedback360}</td>
+      <td>${m.review}</td>
+      <td><span class="badge ${sMap[m.status]||'badge-grey'}">${lMap[m.status]||m.status}</span></td>
+      <td><button class="btn btn-ghost btn-sm" onclick="toast('Opening ${m.name}\'s record…')">View</button></td>
+    </tr>`).join('');
+}
+function filterTeam(v) { renderTeam(v ? TEAM.filter(m=>m.name.toLowerCase().includes(v.toLowerCase())||m.role.toLowerCase().includes(v.toLowerCase())) : TEAM); }
+function teamFilter(el,type) {
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderTeam(type==='all'?TEAM:TEAM.filter(m=>m.status===type));
+}
+
+// ════════════════════════════════════════════
+// COMPETENCIES
+// ════════════════════════════════════════════
+function renderCompetencies() {
+  const c = document.getElementById('competencyGrid');
+  c.innerHTML = COMPETENCIES.map((comp,i) => `
+    <div class="comp-row" style="margin-bottom:14px">
+      <div class="comp-name" style="color:var(--lm-navy)">${comp.name}</div>
+      <div class="comp-bar-wrap">
+        <div class="comp-bar" style="height:10px"><div class="comp-fill" id="cf${i}" style="width:${comp.self*20}%;background:${comp.color}"></div></div>
+      </div>
+      <div class="comp-score" id="cs${i}">${comp.self}/5</div>
+      <div class="rating-stars" style="margin-left:8px">
+        ${[1,2,3,4,5].map(n=>`<button class="star-btn ${n===comp.self?'active':''}" onclick="setComp(${i},${n},this)">${n}</button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function setComp(i,v,btn) {
+  COMPETENCIES[i].self=v;
+  btn.closest('.rating-stars').querySelectorAll('.star-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+  document.getElementById('cf'+i).style.width=(v*20)+'%';
+  document.getElementById('cs'+i).textContent=v+'/5';
+}
+
+// ════════════════════════════════════════════
+// POWER AUTOMATE FLOWS
+// ════════════════════════════════════════════
+function renderPAFlows() {
+  const c = document.getElementById('paFlows');
+  c.innerHTML = PA_FLOWS.map(f => `
+    <div class="card" style="padding:18px 22px">
+      <div class="flex-between" style="margin-bottom:6px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:1.1rem">⚡</span>
+          <div>
+            <div class="card-title" style="font-size:0.92rem">${f.name}</div>
+            <div style="font-size:0.72rem;color:var(--ink-light);font-weight:600">Trigger: ${f.trigger} &nbsp;·&nbsp; Last run: ${f.lastRun}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="badge badge-green" style="font-size:0.7rem">● Active</span>
+          <button class="btn btn-ghost btn-sm" onclick="toast('Flow trigger sent for testing ✓','success')">Test</button>
+          <button class="btn btn-ghost btn-sm" onclick="toast('Flow disabled','warning')">Disable</button>
+        </div>
+      </div>
+      <div style="font-size:0.82rem;color:var(--ink-mid)">${f.desc}</div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════
+// REVIEW FORM
+// ════════════════════════════════════════════
+function openReviewForm(name) {
+  document.getElementById('reviewModalTitle').textContent = `Mid-Cycle Review — ${name}`;
+  document.getElementById('reviewFormContent').innerHTML = `
+    <div class="form-row">
+      <div><label>Review Date</label><input type="date" value="2026-07-14"></div>
+      <div><label>Reviewer</label><input type="text" value="Sarah Chen"></div>
+    </div>
+    ${GOALS.slice(0,3).map((g,i)=>`
+      <div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--warm-grey-2)">
+        <label>Goal ${i+1}: ${g.title}</label>
+        <textarea rows="2" placeholder="Assessment of progress against this goal..."></textarea>
+        <div class="rating-stars" style="margin-top:6px">${[1,2,3,4,5].map(n=>`<button class="star-btn" onclick="pickStar(this)">${n}</button>`).join('')}</div>
+      </div>`).join('')}
+    <div class="form-row full"><div><label>Overall manager assessment</label><textarea rows="3"></textarea></div></div>
+    <div class="form-row"><div><label>Agreed actions</label><textarea rows="2"></textarea></div><div><label>Next review date</label><input type="date"></div></div>`;
+  document.getElementById('reviewModal').classList.add('open');
+}
+function submitReview() { closeModal('reviewModal'); toast('Review submitted and employee notified via Teams ✓','success'); }
+
+// ════════════════════════════════════════════
+// DEPT CHART
+// ════════════════════════════════════════════
+function renderDeptChart() {
+  const data = [
+    {dept:'HR', pct:92, color:'var(--lm-teal)'},
+    {dept:'Finance', pct:78, color:'var(--lm-navy-light)'},
+    {dept:'Operations', pct:65, color:'var(--lm-yellow-dark)'},
+    {dept:'Marketing', pct:88, color:'var(--lm-mint)'},
+    {dept:'IT', pct:54, color:'var(--lm-coral)'},
+    {dept:'Executive', pct:100, color:'var(--lm-navy)'},
+  ];
+  document.getElementById('deptChart').innerHTML = data.map(d=>`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <div style="width:90px;font-size:0.8rem;font-weight:600;color:var(--ink-mid);text-align:right">${d.dept}</div>
+      <div style="flex:1;height:26px;background:var(--warm-grey-2);border-radius:var(--r-full);overflow:hidden">
+        <div style="height:100%;width:${d.pct}%;background:${d.color};border-radius:var(--r-full);display:flex;align-items:center;padding-left:10px;font-size:0.72rem;font-weight:700;color:#fff;transition:width 0.7s ease;font-family:'Nunito',sans-serif">${d.pct}%</div>
+      </div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════
+// AI ASSIST
+// ════════════════════════════════════════════
+function openAIGoalAssist() { document.getElementById('aiModal').classList.add('open'); }
+async function runAIGoalSuggest() {
+  const prompt = document.getElementById('aiPrompt').value;
+  if(!prompt.trim()) { toast('Please describe your role first','error'); return; }
+  document.getElementById('aiLoading').style.display='block';
+  document.getElementById('aiOutput').style.display='none';
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{ role:'user', content:`You are a performance management expert working with a UK charity called Lively Minds. Based on the following role description and focus areas, suggest 3–5 SMART performance goals. Each goal should have a bold short title followed by 2–3 sentences describing what will be done, how it will be measured, and what good looks like. Keep goals practical, achievable and specific to the context provided.\n\nContext: ${prompt}` }]
+      })
+    });
+    const data = await resp.json();
+    const text = data.content?.map(c=>c.text||'').join('') || 'Unable to generate suggestions.';
+    document.getElementById('aiOutputContent').textContent = text;
+    document.getElementById('aiOutput').style.display='block';
+  } catch(e) {
+    document.getElementById('aiOutputContent').textContent = 'Could not connect to AI service. Please try again.';
+    document.getElementById('aiOutput').style.display='block';
+  } finally {
+    document.getElementById('aiLoading').style.display='none';
+  }
+}
+
+// ════════════════════════════════════════════
+// MODALS + TABS + TOASTS
+// ════════════════════════════════════════════
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+function switchTab(btn, panelId) {
+  const parent = btn.closest('.tabs');
+  parent.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const section = btn.closest('.page, .modal, .card');
+  section.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+}
+
+function toast(msg, type='') {
+  const tc = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className=`toast ${type}`;
+  const icon = type==='success'?'✓':type==='error'?'✕':type==='warning'?'⚠':'ℹ';
+  t.innerHTML=`<span>${icon}</span> ${msg}`;
+  tc.appendChild(t);
+  setTimeout(()=>t.remove(),3600);
+}
+
+// ════════════════════════════════════════════════════════════
+// APPRAISAL ENGINE
+// ════════════════════════════════════════════════════════════
+
+const AP = {
+  level: null,   // 'allstaff' | 'leadership'
+  currentStep: 0,
+  allStaffRatings: {},
+  leadershipRatings: {},
+  deliveryRows: 0,
+  learningRows: 0,
+};
+
+// ── COMPETENCY DATA ──────────────────────────────────────────────────────────
+
+const ALL_STAFF_COMPS = [
+  { id:'thinks-ahead',     name:'Thinks Ahead',                   behaviour:'Strategic awareness, opportunity and risk thinking',                       example:'Linked work choices to programme priorities; anticipated where recurring issues might emerge.' },
+  { id:'delivers',         name:'Delivers Excellence',            behaviour:'Quality, ownership, standards and final product',                           example:'Delivered high-quality outputs on time; work was accurate, well-structured and close to final at review.' },
+  { id:'growth-mindset',   name:'Embraces a Growth Mindset',      behaviour:'Reflection, feedback, learning and adaptation',                             example:'Responded constructively to feedback; visibly applied learning from previous periods.' },
+  { id:'one-team',         name:'Works as One Team',              behaviour:'Collaboration, inclusion and constructive contribution',                    example:'Built positive working relationships; collaborated across functions; was seen as constructive and solutions-focused.' },
+  { id:'communicates',     name:'Communicates with Clarity and Purpose', behaviour:'Clear, audience-aware and professional communication',               example:'Written and verbal communication was clear and professional; tailored messages to the audience.' },
+  { id:'ethics',           name:'Works with Ethics and Discipline', behaviour:'Systems, judgement, planning, compliance and stewardship',                example:'Maintained discipline around planning, evidence trails and quality assurance; demonstrated sound judgement.' },
+];
+
+const LEADERSHIP_COMPS = [
+  { id:'builds-workforce', name:'Builds the Workforce of the Future', behaviour:'Capability, performance standards, succession and learning culture',   example:'Supported team through coaching and challenge; built capability through delegation and learning loops.' },
+  { id:'acts-strategically',name:'Thinks and Acts Strategically',    behaviour:'Long-term direction, trade-offs, context and opportunity',              example:'Connected operational work to wider programme priorities; demonstrated strategic trade-off judgement.' },
+  { id:'manages-projects', name:'Manages Projects and Change Successfully', behaviour:'Structured delivery, pilots, change and embedding',              example:'Brought structure to complex workstreams; managed iteration thoughtfully; embedded change.' },
+  { id:'sound-decisions',  name:'Makes Sound Decisions and Owns Them', behaviour:'Timely, evidence-based and accountable decisions',                    example:'Made balanced, evidence-based decisions; owned difficult calls and outcomes.' },
+  { id:'ambassador',       name:'Is an Expert Ambassador',          behaviour:'Trust, influence, stakeholder confidence and message discipline',         example:'Represented the organisation credibly; built trust with external stakeholders; clear executive messaging.' },
+  { id:'master-field',     name:'Is a Master of Their Field',       behaviour:'Current expertise, standards, external insight and knowledge sharing',   example:'Demonstrated deep subject expertise; translated knowledge into practical guidance; shared insight with others.' },
+];
+
+const RATING_DESCRIPTORS = {
+  1: { label:'Below Standard',        color:'var(--lm-coral)',        pale:'var(--lm-coral-pale)' },
+  2: { label:'Partially Meets',       color:'var(--lm-yellow-dark)',  pale:'var(--lm-yellow-pale)' },
+  3: { label:'Meets Standard',        color:'var(--lm-teal-dark)',    pale:'var(--lm-teal-pale)' },
+  4: { label:'Exceeds Standard',      color:'var(--lm-navy)',         pale:'rgba(30,45,90,0.07)' },
+};
+
+// ── LEVEL SELECTION ──────────────────────────────────────────────────────────
+
+function selectAppraisalLevel(level) {
+  AP.level = level;
+
+  // Update card visuals
+  document.getElementById('levelCard-allstaff').className  = 'level-card' + (level==='allstaff'  ? ' selected-allstaff'  : '');
+  document.getElementById('levelCard-leadership').className = 'level-card' + (level==='leadership'? ' selected-leadership': '');
+
+  // Show form, hide chooser after short delay for animation feel
+  setTimeout(() => {
+    document.getElementById('appraisalLevelChooser').style.display = 'none';
+    document.getElementById('appraisalFormWrap').style.display = 'block';
+    initAppraisalForm(level);
+  }, 220);
+}
+
+function changeAppraisalLevel() {
+  AP.level = null;
+  AP.currentStep = 0;
+  document.getElementById('appraisalFormWrap').style.display = 'none';
+  document.getElementById('appraisalLevelChooser').style.display = 'block';
+  document.getElementById('levelCard-allstaff').className  = 'level-card';
+  document.getElementById('levelCard-leadership').className = 'level-card';
+}
+
+function initAppraisalForm(level) {
+  const isLeadership = level === 'leadership';
+
+  // Level indicator badge
+  const ind = document.getElementById('levelIndicator');
+  if (isLeadership) {
+    ind.style.cssText = 'background:rgba(30,45,90,0.08);border:2px solid var(--lm-navy);color:var(--lm-navy);display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-family:Nunito,sans-serif;font-size:0.82rem;font-weight:800';
+    ind.innerHTML = '🏛️ Leadership Form — All-Staff + Leadership Competencies (12 total)';
+  } else {
+    ind.style.cssText = 'background:var(--lm-teal-pale);border:2px solid var(--lm-teal);color:var(--lm-teal-dark);display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-family:Nunito,sans-serif;font-size:0.82rem;font-weight:800';
+    ind.innerHTML = '👤 All-Staff Form — 6 Core Competencies';
+  }
+
+  // Show/hide leadership step in stepper
+  document.getElementById('leadershipConnector').style.display = isLeadership ? '' : 'none';
+  document.getElementById('leadershipStep').style.display = isLeadership ? '' : 'none';
+
+  // Update step numbers for learning/summary
+  document.getElementById('learningStepNum').textContent  = isLeadership ? '5' : '4';
+  document.getElementById('summaryStepNum').textContent   = isLeadership ? '6' : '5';
+
+  // Leadership section title
+  if (isLeadership) {
+    document.getElementById('learningBannerTitle').textContent = 'Section 3 — Leadership Learning Journey';
+    document.getElementById('learningBannerDesc').textContent  = 'Set leadership capability goals for the coming period, with actions, support and timescales.';
+    document.getElementById('learningBanner').className = 'section-banner navy';
+  } else {
+    document.getElementById('learningBannerTitle').textContent = 'Section 3 — Learning Journey';
+    document.getElementById('learningBannerDesc').textContent  = 'Set capability goals for the coming period, with actions, support needed, and timescales.';
+    document.getElementById('learningBanner').className = 'section-banner teal';
+  }
+
+  // Render competency cards
+  renderCompRatingCards('allStaffCompCards', ALL_STAFF_COMPS, 'allstaff');
+  if (isLeadership) {
+    renderCompRatingCards('leadershipCompCards', LEADERSHIP_COMPS, 'leadership');
+  }
+
+  // Seed delivery and learning rows
+  if (AP.deliveryRows === 0) { addDeliveryRow(); addDeliveryRow(); addDeliveryRow(); }
+  if (AP.learningRows === 0) { addLearningRow(); addLearningRow(); addLearningRow(); }
+
+  goToStep(0);
+}
+
+// ── STEPPER ──────────────────────────────────────────────────────────────────
+
+function goToStep(step) {
+  AP.currentStep = step;
+
+  // Update panels
+  document.querySelectorAll('.appraisal-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('apanel-' + step);
+  if (panel) panel.classList.add('active');
+
+  // Update stepper dots
+  const stepItems = document.querySelectorAll('.step-item');
+  const connectors = document.querySelectorAll('.step-connector');
+
+  stepItems.forEach(item => {
+    const s = parseInt(item.dataset.step);
+    item.classList.remove('active','done');
+    if (s === step) item.classList.add('active');
+    else if (s < step) item.classList.add('done');
+  });
+  connectors.forEach((c, i) => {
+    c.classList.remove('done');
+    // connector i sits between step i and step i+1
+    if (i < step) c.classList.add('done');
+  });
+
+  if (step === 5) recalculateScore();
+  window.scrollTo({ top: 0, behavior:'smooth' });
+}
+
+function goToNextFromAllStaff() {
+  goToStep(AP.level === 'leadership' ? 3 : 4);
+}
+function goBackFromLearning() {
+  goToStep(AP.level === 'leadership' ? 3 : 2);
+}
+
+// ── DELIVERY REFLECTION TABLE ────────────────────────────────────────────────
+
+function addDeliveryRow() {
+  const tbody = document.getElementById('deliveryTableBody');
+  if (AP.deliveryRows >= 3) { toast('Maximum 3 work areas', 'warning'); return; }
+  AP.deliveryRows++;
+  const n = AP.deliveryRows;
+  const tr = document.createElement('tr');
+  tr.id = 'dr-row-' + n;
+  tr.innerHTML = `
+    <td style="text-align:center;vertical-align:middle"><div class="delivery-row-num">${n}</div></td>
+    <td><textarea placeholder="Describe the key work area or outcome for this period..." rows="3"></textarea></td>
+    <td><textarea placeholder="What worked well? What was the intended outcome and was it achieved?" rows="3"></textarea></td>
+    <td><textarea placeholder="What was learned? What needs strengthening or developing next?" rows="3"></textarea></td>
+    <td>
+      <select class="independence-select">
+        <option value="">Select…</option>
+        <option>Yes</option>
+        <option>Mostly</option>
+        <option>Partially</option>
+        <option>No</option>
+      </select>
+    </td>
+    <td>
+      <select class="independence-select">
+        <option value="">Select…</option>
+        <option>Independent</option>
+        <option>Some support</option>
+        <option>Significant support</option>
+      </select>
+    </td>
+    <td>
+      <button class="btn btn-ghost btn-sm" style="padding:4px 8px;color:var(--lm-coral)" onclick="removeDeliveryRow(${n})" title="Remove">✕</button>
+    </td>`;
+  tbody.appendChild(tr);
+  document.getElementById('addDeliveryBtn').style.display = AP.deliveryRows >= 3 ? 'none' : '';
+}
+
+function removeDeliveryRow(n) {
+  const row = document.getElementById('dr-row-' + n);
+  if (row) { row.remove(); AP.deliveryRows--; }
+  document.getElementById('addDeliveryBtn').style.display = '';
+}
+
+// ── COMPETENCY RATING CARDS ──────────────────────────────────────────────────
+
+function renderCompRatingCards(containerId, comps, type) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = comps.map(comp => `
+    <div class="comp-rating-card ${type}-comp" id="crc-${comp.id}">
+      <div class="comp-rating-header">
+        <div style="flex:1">
+          <div class="comp-rating-name">${comp.name}</div>
+          <div class="comp-behaviour">Focus: ${comp.behaviour}</div>
+        </div>
+        <div style="flex-shrink:0">
+          <div class="rating-4-btns" id="r4btns-${comp.id}">
+            ${[1,2,3,4].map(n => `
+              <button class="r4-btn r4-${n}" onclick="setCompRating('${comp.id}','${type}',${n},this)">
+                <span class="r4-num">${n}</span>
+                <span class="r4-label">${RATING_DESCRIPTORS[n].label}</span>
+              </button>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--warm-grey-1);border-radius:var(--r-sm);padding:8px 10px;font-size:0.76rem;color:var(--ink-light);margin-bottom:8px">
+        <b>Behaviour example:</b> ${comp.example}
+      </div>
+      <span class="comp-evidence-label">Evidence and reflection (self + manager)</span>
+      <textarea rows="3" id="evidence-${comp.id}" placeholder="Record specific evidence from the year. Include both the employee's self-reflection and the manager's observations. Reference concrete examples and outcomes..."></textarea>
+    </div>`).join('');
+}
+
+function setCompRating(compId, type, rating, btn) {
+  // Store rating
+  if (type === 'allstaff') AP.allStaffRatings[compId] = rating;
+  else AP.leadershipRatings[compId] = rating;
+
+  // Update button visuals
+  const btns = document.querySelectorAll(`#r4btns-${compId} .r4-btn`);
+  btns.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Update card border colour to match rating
+  const card = document.getElementById('crc-' + compId);
+  card.style.borderColor = RATING_DESCRIPTORS[rating].color;
+  card.style.background = RATING_DESCRIPTORS[rating].pale;
+
+  // Recalculate section average
+  if (type === 'allstaff') updateSectionAvg('allStaffAvgScore', 'allStaffAvgBar', AP.allStaffRatings, ALL_STAFF_COMPS);
+  else updateSectionAvg('leadershipAvgScore', 'leadershipAvgBar', AP.leadershipRatings, LEADERSHIP_COMPS);
+}
+
+function updateSectionAvg(scoreId, barId, ratingsObj, comps) {
+  const rated = comps.filter(c => ratingsObj[c.id]);
+  if (!rated.length) return;
+  const avg = rated.reduce((s,c) => s + ratingsObj[c.id], 0) / rated.length;
+  document.getElementById(scoreId).textContent = avg.toFixed(1) + ' / 4';
+  document.getElementById(barId).style.width = (avg / 4 * 100) + '%';
+}
+
+// ── LEARNING JOURNEY TABLE ────────────────────────────────────────────────────
+
+function addLearningRow() {
+  const tbody = document.getElementById('learningTableBody');
+  AP.learningRows++;
+  const n = AP.learningRows;
+  const tr = document.createElement('tr');
+  tr.id = 'lr-row-' + n;
+  tr.innerHTML = `
+    <td><textarea placeholder="Capability or goal to develop..." rows="3"></textarea></td>
+    <td><textarea placeholder="Why this matters and what the desired outcome looks like..." rows="3"></textarea></td>
+    <td><textarea placeholder="Specific actions I will take..." rows="3"></textarea></td>
+    <td><textarea placeholder="Support or resources already available..." rows="3"></textarea></td>
+    <td><textarea placeholder="Additional support or learning needed..." rows="3"></textarea></td>
+    <td><input type="text" placeholder="e.g. By July 2026" style="border:none;background:none;font-size:0.82rem;width:100%"></td>
+    <td>
+      <button class="btn btn-ghost btn-sm" style="padding:4px 8px;color:var(--lm-coral)" onclick="removeLearningRow(${n})" title="Remove">✕</button>
+    </td>`;
+  tbody.appendChild(tr);
+}
+
+function removeLearningRow(n) {
+  const row = document.getElementById('lr-row-' + n);
+  if (row) { row.remove(); AP.learningRows = Math.max(0, AP.learningRows - 1); }
+}
+
+// ── SCORE CALCULATION ─────────────────────────────────────────────────────────
+
+function recalculateScore() {
+  const isLeadership = AP.level === 'leadership';
+
+  // All-staff average
+  const asRated = ALL_STAFF_COMPS.filter(c => AP.allStaffRatings[c.id]);
+  const asAvg = asRated.length ? asRated.reduce((s,c)=>s+AP.allStaffRatings[c.id],0)/asRated.length : null;
+
+  // Leadership average
+  const ldRated = LEADERSHIP_COMPS.filter(c => AP.leadershipRatings[c.id]);
+  const ldAvg = ldRated.length ? ldRated.reduce((s,c)=>s+AP.leadershipRatings[c.id],0)/ldRated.length : null;
+
+  // Total score calculation
+  // All-staff: total = as average
+  // Leadership: total = (as average + ld average) / 2
+  let totalScore = null;
+  let formula = '';
+  if (isLeadership) {
+    if (asAvg !== null && ldAvg !== null) {
+      totalScore = (asAvg + ldAvg) / 2;
+      formula = `(${asAvg.toFixed(1)} + ${ldAvg.toFixed(1)}) ÷ 2`;
+    }
+  } else {
+    if (asAvg !== null) { totalScore = asAvg; formula = `Section average`; }
+  }
+
+  // Score breakdown
+  const breakdown = document.getElementById('scoreBreakdown');
+  const lines = [
+    { label:'All-Staff Competencies', rated:asRated.length, total:6, avg:asAvg, color:'var(--lm-teal)' },
+  ];
+  if (isLeadership) lines.push({ label:'Leadership Competencies', rated:ldRated.length, total:6, avg:ldAvg, color:'var(--lm-navy)' });
+
+  breakdown.innerHTML = lines.map(l => `
+    <div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:0.78rem;font-weight:700;color:var(--ink-mid)">${l.label}</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;color:${l.color}">${l.avg !== null ? l.avg.toFixed(1) : '—'}</span>
+      </div>
+      <div style="height:8px;background:var(--warm-grey-2);border-radius:999px;overflow:hidden">
+        <div style="height:100%;width:${l.avg?l.avg/4*100:0}%;background:${l.color};border-radius:999px;transition:width 0.5s ease"></div>
+      </div>
+      <div style="font-size:0.68rem;color:var(--ink-light);margin-top:3px">${l.rated}/${l.total} competencies rated${isLeadership?'':''}</div>
+    </div>`).join('') + (isLeadership && formula ? `<div style="font-size:0.75rem;color:var(--ink-light);font-weight:600;margin-top:8px;padding-top:8px;border-top:1px solid var(--warm-grey-2)">Formula: ${formula}</div>` : '');
+
+  // Total score display
+  const scoreNum = document.getElementById('totalScoreNum');
+  const scoreDesc = document.getElementById('totalScoreDescriptor');
+  if (totalScore !== null) {
+    scoreNum.textContent = totalScore.toFixed(1);
+    const d = totalScore >= 3.5 ? RATING_DESCRIPTORS[4] : totalScore >= 2.5 ? RATING_DESCRIPTORS[3] : totalScore >= 1.5 ? RATING_DESCRIPTORS[2] : RATING_DESCRIPTORS[1];
+    scoreDesc.textContent = d.label;
+    scoreDesc.style.background = d.color;
+  } else {
+    scoreNum.textContent = '—';
+    scoreDesc.textContent = 'Rate all competencies to calculate';
+    scoreDesc.style.background = 'rgba(255,255,255,0.12)';
+  }
+}
+
+// ── SAVE / SUBMIT ─────────────────────────────────────────────────────────────
+
+function saveAppraisal() {
+  toast('Appraisal progress saved ✓', 'success');
+}
+
+async function submitAppraisalForSignOff() {
+  // ── Resolve identities ────────────────────────────────────────────────────
+  const employeeName  = document.getElementById('ap-name')?.value  || M365.currentUser?.displayName || 'Employee';
+  const employeeEmail = M365.currentUser?.email || '';
+  const reviewerName  = document.getElementById('ap-reviewer')?.value || M365.supervisorUser?.displayName || '';
+  let   supervisorEmail = M365.supervisorUser?.email || '';
+
+  // If supervisor email still unknown, try to resolve from reviewer name field
+  if (!supervisorEmail && reviewerName && M365_CONFIG.enabled && M365.isAuthenticated) {
+    toast('Looking up supervisor in your tenant…');
+    try {
+      // Search AAD by display name
+      const results = await graphGet(`/users?$filter=displayName eq '${encodeURIComponent(reviewerName)}'&$select=displayName,mail,userPrincipalName,id,jobTitle&$top=1`);
+      if (results.value?.length > 0) {
+        M365.supervisorUser = {
+          id:          results.value[0].id,
+          displayName: results.value[0].displayName,
+          email:       results.value[0].mail || results.value[0].userPrincipalName,
+          jobTitle:    results.value[0].jobTitle || '',
+        };
+        supervisorEmail = M365.supervisorUser.email;
+        showSupervisorProfile(M365.supervisorUser);
+      }
+    } catch(e) { console.warn('[M365] Reviewer lookup:', e.message); }
+  }
+
+  // Final fallback — ask
+  if (!supervisorEmail) {
+    const manual = prompt(`Enter ${reviewerName || 'your supervisor'}'s email address to send the sign-off request:`);
+    if (!manual) { toast('Submission cancelled', 'error'); return; }
+    supervisorEmail = manual.trim();
+    if (!M365.supervisorUser) M365.supervisorUser = { displayName: reviewerName || manual, email: supervisorEmail, jobTitle:'' };
+  }
+
+  const supervisorName = M365.supervisorUser?.displayName || reviewerName || supervisorEmail;
+
+  toast('Submitting appraisal for sign-off…');
+
+  let flowFired = false;
+  let emailSent = false;
+
+  // ── 1. Trigger Power Automate (preferred) ─────────────────────────────────
+  if (M365_CONFIG.powerAutomateUrl) {
+    flowFired = await triggerPowerAutomateFlow('appraisal-submitted', {
+      subjectName:    employeeName,
+      subjectEmail:   employeeEmail,
+      managerName:    supervisorName,
+      managerEmail:   supervisorEmail,
+      reviewPeriod:   document.getElementById('ap-period')?.value || 'Apr 2025 – Mar 2026',
+      appraisalLevel: AP.level === 'leadership' ? 'Leadership' : 'All-Staff',
+      totalScore:     document.getElementById('totalScoreNum')?.textContent || '—',
+    });
+  }
+
+  // ── 2. Send directly via Graph ────────────────────────────────────────────
+  if (!flowFired && M365_CONFIG.enabled && M365.isAuthenticated) {
+    try {
+      const body = buildAppraisalSignOffEmailHtml(employeeName, employeeEmail, supervisorName, AP.level);
+      await sendEmailViaGraph(
+        supervisorEmail, supervisorName,
+        `Sign-off required: ${employeeName} annual appraisal`,
+        body
+      );
+      emailSent = true;
+    } catch(err) {
+      console.warn('[Email] Graph send failed:', err.message);
+    }
+  }
+
+  // ── 3. Mailto fallback ────────────────────────────────────────────────────
+  if (!flowFired && !emailSent) {
+    const score = document.getElementById('totalScoreNum')?.textContent || '—';
+    const subj  = encodeURIComponent(`Sign-off required: ${employeeName} annual appraisal`);
+    const body  = encodeURIComponent(
+      `Dear ${supervisorName},\n\n${employeeName} has completed their annual appraisal and it is now ready for your review and sign-off.\n\nAppraisal type: ${AP.level === 'leadership' ? 'Leadership' : 'All-Staff'}\nTotal score: ${score} / 4\nReview period: ${document.getElementById('ap-period')?.value || 'Apr 2025 – Mar 2026'}\n\nPlease log in to the Lively Minds Performance Hub to review, add your comments and sign off.\n\nKind regards,\nLively Minds Performance Hub`
+    );
+    window.open(`mailto:${supervisorEmail}?subject=${subj}&body=${body}`);
+    emailSent = true;
+  }
+
+  const method = flowFired ? 'Teams + email via Power Automate' : emailSent ? 'email' : 'sent';
+  toast(`Appraisal submitted to ${supervisorName} for sign-off via ${method} ✓`, 'success');
+  showAppraisalSubmitConfirmation(supervisorName, supervisorEmail);
+}
+
+// ── EMAIL TEMPLATE BUILDERS ───────────────────────────────────────────────────
+
+function buildApprovalEmailHtml(employeeName, employeeEmail, goals) {
+  const goalList = goals.map((g,i) => `
+    <tr>
+      <td style="padding:8px 12px;border-bottom:1px solid #eee;font-size:13px;font-weight:600;color:#1E2D5A;">${i+1}. ${g.title}</td>
+      <td style="padding:8px 12px;border-bottom:1px solid #eee;font-size:13px;color:#666">${g.progress}%</td>
+      <td style="padding:8px 12px;border-bottom:1px solid #eee;font-size:13px">${g.status}</td>
+    </tr>`).join('');
+
+  return `
+    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
+      <div style="background:#1E2D5A;padding:24px;border-radius:8px 8px 0 0">
+        <div style="color:#F9C234;font-size:18px;font-weight:700">Lively Minds Performance Hub</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-top:4px">Performance Goals — Approval Required</div>
+      </div>
+      <div style="background:#fff;padding:28px;border:1px solid #eee;border-top:none">
+        <p style="font-size:15px;color:#1E2D5A;font-weight:600">A team member has submitted their performance goals for your approval.</p>
+        <table style="width:100%;border-collapse:collapse;margin:16px 0;border-radius:8px;overflow:hidden">
+          <tr style="background:#F4F2EE"><td style="padding:8px 12px;font-size:12px;font-weight:700;color:#666;text-transform:uppercase">Employee</td><td style="padding:8px 12px;font-size:13px;font-weight:700;color:#1E2D5A">${employeeName}</td></tr>
+          <tr><td style="padding:8px 12px;font-size:12px;font-weight:700;color:#666;text-transform:uppercase;background:#F4F2EE">Email</td><td style="padding:8px 12px;font-size:13px;color:#1E2D5A">${employeeEmail}</td></tr>
+          <tr style="background:#F4F2EE"><td style="padding:8px 12px;font-size:12px;font-weight:700;color:#666;text-transform:uppercase">Review Period</td><td style="padding:8px 12px;font-size:13px;color:#1E2D5A">April 2026 – March 2027</td></tr>
+          <tr><td style="padding:8px 12px;font-size:12px;font-weight:700;color:#666;text-transform:uppercase;background:#F4F2EE">Goals Submitted</td><td style="padding:8px 12px;font-size:13px;font-weight:700;color:#3BBFAD">${goals.length}</td></tr>
+        </table>
+        <div style="font-size:13px;font-weight:700;color:#1E2D5A;margin:20px 0 8px">Goals submitted:</div>
+        <table style="width:100%;border-collapse:collapse;border:1px solid #eee;border-radius:6px;overflow:hidden">
+          <thead><tr style="background:#1E2D5A"><th style="padding:8px 12px;font-size:11px;font-weight:700;color:#fff;text-align:left">Goal</th><th style="padding:8px 12px;font-size:11px;font-weight:700;color:#fff;text-align:left;width:60px">Progress</th><th style="padding:8px 12px;font-size:11px;font-weight:700;color:#fff;text-align:left;width:100px">Status</th></tr></thead>
+          <tbody>${goalList}</tbody>
+        </table>
+        <div style="margin-top:24px;padding:16px;background:#FEF6D8;border-left:4px solid #E0A800;border-radius:4px;font-size:13px;color:#1E2D5A">
+          <b>Action required:</b> Please log in to the Performance Hub to review these goals and either approve or return them with comments.
+        </div>
+        <div style="margin-top:20px;text-align:center">
+          <a href="${window.location.href}" style="background:#1E2D5A;color:#fff;padding:12px 28px;border-radius:20px;text-decoration:none;font-weight:700;font-size:14px">Open Performance Hub →</a>
+        </div>
+      </div>
+      <div style="background:#F4F2EE;padding:14px 24px;border-radius:0 0 8px 8px;font-size:11px;color:#999;text-align:center">Lively Minds Performance Hub · This is an automated notification</div>
+    </div>`;
+}
+
+function buildAppraisalSignOffEmailHtml(employeeName, employeeEmail, supervisorName, level) {
+  const levelLabel = level === 'leadership' ? 'Leadership Form' : 'All-Staff Form';
+  const score = document.getElementById('totalScoreNum')?.textContent || '—';
+  return `
+    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
+      <div style="background:#1E2D5A;padding:24px;border-radius:8px 8px 0 0">
+        <div style="color:#F9C234;font-size:18px;font-weight:700">Lively Minds Performance Hub</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-top:4px">Annual Appraisal — Sign-off Required</div>
+      </div>
+      <div style="background:#fff;padding:28px;border:1px solid #eee;border-top:none">
+        <p style="font-size:15px;color:#1E2D5A;font-weight:600">Dear ${supervisorName},</p>
+        <p style="font-size:14px;color:#444;margin-bottom:20px">${employeeName} has completed their annual appraisal and it is ready for your review and sign-off.</p>
+        <table style="width:100%;border-collapse:collapse;border:1px solid #eee;border-radius:6px;overflow:hidden">
+          <tr style="background:#F4F2EE"><td style="padding:9px 14px;font-size:12px;font-weight:700;color:#666;text-transform:uppercase">Employee</td><td style="padding:9px 14px;font-size:13px;font-weight:700;color:#1E2D5A">${employeeName}</td></tr>
+          <tr><td style="padding:9px 14px;font-size:12px;font-weight:700;color:#666;text-transform:uppercase;background:#F4F2EE">Form type</td><td style="padding:9px 14px;font-size:13px;color:#1E2D5A">${levelLabel}</td></tr>
+          <tr style="background:#F4F2EE"><td style="padding:9px 14px;font-size:12px;font-weight:700;color:#666;text-transform:uppercase">Total Score</td><td style="padding:9px 14px;font-size:16px;font-weight:800;color:#3BBFAD">${score} / 4</td></tr>
+          <tr><td style="padding:9px 14px;font-size:12px;font-weight:700;color:#666;text-transform:uppercase;background:#F4F2EE">Review period</td><td style="padding:9px 14px;font-size:13px;color:#1E2D5A">${document.getElementById('ap-period')?.value || 'Apr 2025 – Mar 2026'}</td></tr>
+        </table>
+        <div style="margin-top:20px;padding:16px;background:#DFF6F3;border-left:4px solid #3BBFAD;border-radius:4px;font-size:13px;color:#1E2D5A">
+          <b>Your actions needed:</b><br>1. Review the appraisal in full<br>2. Add your own summary comments where needed<br>3. Sign off or return with feedback
+        </div>
+        <div style="margin-top:20px;text-align:center">
+          <a href="${window.location.href}" style="background:#1E2D5A;color:#fff;padding:12px 28px;border-radius:20px;text-decoration:none;font-weight:700;font-size:14px">Open Appraisal →</a>
+        </div>
+      </div>
+      <div style="background:#F4F2EE;padding:14px 24px;border-radius:0 0 8px 8px;font-size:11px;color:#999;text-align:center">Lively Minds Performance Hub · Sent automatically on submission</div>
+    </div>`;
+}
+
+// ── POST-SUBMISSION UI ────────────────────────────────────────────────────────
+
+function showSubmissionConfirmation(supervisorName, supervisorEmail, savedToSP, notified) {
+  const existing = document.getElementById('submitConfirmBanner');
+  if (existing) existing.remove();
+  const banner = document.createElement('div');
+  banner.id = 'submitConfirmBanner';
+  banner.style.cssText = 'background:var(--lm-teal-pale);border:2px solid var(--lm-teal);border-radius:var(--r-lg);padding:16px 20px;margin-bottom:16px;display:flex;align-items:flex-start;gap:12px';
+  banner.innerHTML = `
+    <div style="font-size:1.6rem">✅</div>
+    <div>
+      <div style="font-family:Nunito,sans-serif;font-weight:800;color:var(--lm-teal-dark);margin-bottom:3px">Goals submitted for approval</div>
+      <div style="font-size:0.82rem;color:var(--ink-mid)">
+        Submitted to <b>${supervisorName}</b> (${supervisorEmail || 'email not available'})
+        ${savedToSP ? ' · Saved to SharePoint' : ''}
+        ${notified  ? ' · Supervisor notified' : ''}
+      </div>
+    </div>
+    <button onclick="this.closest('#submitConfirmBanner').remove()" style="margin-left:auto;background:none;border:none;font-size:1.1rem;cursor:pointer;color:var(--ink-light)">✕</button>`;
+  const goalsPage = document.getElementById('page-my-goals');
+  if (goalsPage) goalsPage.insertBefore(banner, goalsPage.firstChild.nextSibling);
+}
+
+function showAppraisalSubmitConfirmation(supervisorName, supervisorEmail) {
+  const existing = document.getElementById('appraisalSubmitBanner');
+  if (existing) existing.remove();
+  const banner = document.createElement('div');
+  banner.id = 'appraisalSubmitBanner';
+  banner.style.cssText = 'background:var(--lm-teal-pale);border:2px solid var(--lm-teal);border-radius:var(--r-lg);padding:16px 20px;margin-top:16px;display:flex;align-items:flex-start;gap:12px';
+  banner.innerHTML = `
+    <div style="font-size:1.6rem">✅</div>
+    <div>
+      <div style="font-family:Nunito,sans-serif;font-weight:800;color:var(--lm-teal-dark);margin-bottom:3px">Appraisal submitted for sign-off</div>
+      <div style="font-size:0.82rem;color:var(--ink-mid)">Sign-off request sent to <b>${supervisorName}</b> (${supervisorEmail})</div>
+    </div>
+    <button onclick="this.closest('#appraisalSubmitBanner').remove()" style="margin-left:auto;background:none;border:none;font-size:1.1rem;cursor:pointer;color:var(--ink-light)">✕</button>`;
+  const panel = document.getElementById('apanel-5');
+  if (panel) panel.querySelector('.card').appendChild(banner);
+}
+
+function printAppraisal() {
+  // Make all panels visible for print
+  document.querySelectorAll('.appraisal-panel').forEach(p => p.style.display = 'block');
+  window.print();
+  // Restore after print
+  setTimeout(() => {
+    document.querySelectorAll('.appraisal-panel').forEach(p => p.style.display = '');
+    const active = document.getElementById('apanel-' + AP.currentStep);
+    if (active) active.classList.add('active');
+  }, 1000);
+}
+// ════════════════════════════════════════════════════════════════════════════
+// MY GOALS — SUPERVISOR LOOKUP
+// ════════════════════════════════════════════════════════════════════════════
+
+// Called on page load (and after M365 auth resolves) to pre-fill goals fields
+function gsAutoFillFromM365() {
+  // Employee name
+  const nameEl = document.getElementById('gs-employeeName');
+  if (nameEl && M365.currentUser?.displayName &&
+      (nameEl.value === '' || nameEl.value === 'Illustrative Postholder')) {
+    nameEl.value = M365.currentUser.displayName;
+  }
+  // If supervisor already resolved (e.g. from appraisal section), carry it across
+  if (M365.supervisorUser) {
+    gsPopulateSupervisorCard(M365.supervisorUser, 'tenant');
+  }
+}
+
+// User manually edited the supervisor name field — clear card if it no longer matches
+function onGsSupervisorNameEdit(val) {
+  if (M365.supervisorUser && M365.supervisorUser.displayName !== val) {
+    // Name diverged from resolved user — show a gentle warning
+    const card = document.getElementById('gs-supervisorCard');
+    if (card && card.dataset.resolved === 'true') {
+      card.innerHTML = gsSupervisorCardHtml(
+        M365.supervisorUser, 'mismatch',
+        'Name edited — click Look up again or enter the supervisor email to re-verify'
+      );
+    }
+  }
+}
+
+// User manually edited the email field
+function onGsSupervisorEmailEdit(val) {
+  const card = document.getElementById('gs-supervisorCard');
+  if (!val) { gsHideSupervisorCard(); return; }
+  // If it matches already-resolved supervisor, show confirmed state
+  if (M365.supervisorUser && M365.supervisorUser.email.toLowerCase() === val.toLowerCase()) {
+    gsPopulateSupervisorCard(M365.supervisorUser, 'tenant');
+  }
+}
+
+// Main lookup — triggered by the Look up button
+async function gsLookupSupervisor() {
+  const emailInput = document.getElementById('gs-supervisorEmail');
+  const nameInput  = document.getElementById('gs-supervisorName');
+  const btn        = document.getElementById('gs-lookupBtn');
+  const email      = emailInput.value.trim();
+  const nameVal    = nameInput.value.trim();
+
+  // Need at least one of email or name
+  if (!email && !nameVal) {
+    gsShowSupervisorCard(gsSupervisorCardHtml(null, 'error', 'Enter an email address or supervisor name to search.'));
+    return;
+  }
+
+  // Button loading state
+  btn.textContent = '⏳ Searching…';
+  btn.disabled = true;
+
+  try {
+    let found = null;
+
+    if (!M365_CONFIG.enabled || !M365.isAuthenticated) {
+      // ── Demo mode — simulate a found result ──────────────────────────────
+      await new Promise(r => setTimeout(r, 700)); // simulate latency
+      const demoEmail = email || `${nameVal.toLowerCase().replace(/\s+/g,'.')}@livelyminds.org`;
+      const demoName  = nameVal || email.split('@')[0].replace(/\./g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+      found = { displayName: demoName, email: demoEmail, jobTitle: 'Line Manager', id: 'demo' };
+      gsPopulateSupervisorCard(found, 'demo');
+      // Also sync with M365 state so submit uses the right address
+      M365.supervisorUser = found;
+
+    } else {
+      // ── Live M365 lookup ─────────────────────────────────────────────────
+
+      if (email) {
+        // Primary: exact email match via Graph
+        found = await fetchUserByEmail(email);
+      }
+
+      if (!found && nameVal) {
+        // Secondary: display name search via Graph
+        const results = await graphGet(
+          `/users?$filter=startsWith(displayName,'${encodeURIComponent(nameVal)}')&$select=displayName,mail,userPrincipalName,jobTitle,id,department&$top=5`
+        );
+        if (results.value?.length === 1) {
+          found = {
+            id:          results.value[0].id,
+            displayName: results.value[0].displayName,
+            email:       results.value[0].mail || results.value[0].userPrincipalName,
+            jobTitle:    results.value[0].jobTitle || '',
+            department:  results.value[0].department || '',
+          };
+        } else if (results.value?.length > 1) {
+          // Multiple matches — show picker
+          gsShowMultipleResults(results.value);
+          return;
+        }
+      }
+
+      if (found) {
+        M365.supervisorUser = found;
+        // Sync back to appraisal supervisor too
+        if (!document.getElementById('ap-reviewer')?.value) {
+          const apReviewer = document.getElementById('ap-reviewer');
+          if (apReviewer) apReviewer.value = found.displayName;
+        }
+        gsPopulateSupervisorCard(found, 'tenant');
+      } else {
+        gsShowSupervisorCard(gsSupervisorCardHtml(null, 'not-found',
+          `No account found for "${email || nameVal}" in your Microsoft 365 tenant. Check the spelling or ask IT.`
+        ));
+      }
+    }
+
+  } catch (err) {
+    gsShowSupervisorCard(gsSupervisorCardHtml(null, 'error',
+      `Lookup failed: ${err.message}. Check your network connection or contact IT.`
+    ));
+  } finally {
+    btn.textContent = '🔍 Look up';
+    btn.disabled = false;
+  }
+}
+
+// Show multiple-match picker when name search returns > 1 result
+function gsShowMultipleResults(users) {
+  const html = `
+    <div style="padding:14px 16px;background:var(--lm-yellow-pale);border:2px solid var(--lm-yellow-dark);border-radius:var(--r-lg)">
+      <div style="font-family:'Nunito',sans-serif;font-size:0.78rem;font-weight:800;color:var(--lm-yellow-dark);margin-bottom:10px">
+        Multiple people found — select the correct supervisor:
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${users.map(u => `
+          <div onclick="gsSelectSupervisor(${JSON.stringify(u).replace(/"/g,'&quot;')})"
+            style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--white);border:2px solid var(--warm-grey-2);border-radius:var(--r-md);cursor:pointer;transition:all 0.12s"
+            onmouseover="this.style.borderColor='var(--lm-teal)';this.style.background='var(--lm-teal-pale)'"
+            onmouseout="this.style.borderColor='var(--warm-grey-2)';this.style.background='var(--white)'">
+            <div style="width:34px;height:34px;border-radius:50%;background:var(--lm-teal);display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-size:0.78rem;font-weight:800;color:#fff;flex-shrink:0">
+              ${u.displayName.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase()}
+            </div>
+            <div>
+              <div style="font-family:'Nunito',sans-serif;font-size:0.86rem;font-weight:700;color:var(--lm-navy)">${u.displayName}</div>
+              <div style="font-size:0.74rem;color:var(--ink-light)">${u.mail || u.userPrincipalName} · ${u.jobTitle || '—'}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  gsShowSupervisorCard(html);
+}
+
+// Called when user picks from multiple-results list
+function gsSelectSupervisor(userObj) {
+  const u = typeof userObj === 'string' ? JSON.parse(userObj) : userObj;
+  const found = {
+    id:          u.id,
+    displayName: u.displayName,
+    email:       u.mail || u.userPrincipalName,
+    jobTitle:    u.jobTitle || '',
+    department:  u.department || '',
+  };
+  M365.supervisorUser = found;
+  document.getElementById('gs-supervisorName').value  = found.displayName;
+  document.getElementById('gs-supervisorEmail').value = found.email;
+  gsPopulateSupervisorCard(found, 'tenant');
+  // Sync appraisal section
+  const apReviewer = document.getElementById('ap-reviewer');
+  if (apReviewer && !apReviewer.value) apReviewer.value = found.displayName;
+}
+
+// Build and display the confirmed supervisor card
+function gsPopulateSupervisorCard(user, source) {
+  // Fill in the text fields
+  const nameEl  = document.getElementById('gs-supervisorName');
+  const emailEl = document.getElementById('gs-supervisorEmail');
+  if (nameEl  && nameEl.value  !== user.displayName) nameEl.value  = user.displayName;
+  if (emailEl && emailEl.value !== user.email)       emailEl.value = user.email;
+
+  const sourceLabel = source === 'tenant' ? 'Verified from Microsoft 365 tenant'
+                    : source === 'demo'   ? 'Demo mode — connect M365 to verify live'
+                    :                       'Partially matched — email field edited';
+  const sourceBg    = source === 'tenant' ? 'var(--lm-teal-pale)'   : source === 'demo' ? 'var(--lm-yellow-pale)' : 'var(--lm-coral-pale)';
+  const sourceBdr   = source === 'tenant' ? 'var(--lm-teal)'        : source === 'demo' ? 'var(--lm-yellow-dark)' : 'var(--lm-coral)';
+  const sourceTxt   = source === 'tenant' ? 'var(--lm-teal-dark)'   : source === 'demo' ? 'var(--lm-yellow-dark)' : 'var(--lm-coral-dark)';
+  const checkIcon   = source === 'tenant' ? '✓' : source === 'demo' ? 'ℹ' : '⚠';
+
+  const initials = user.displayName.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+
+  const html = `
+    <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;
+      background:${sourceBg};border:2px solid ${sourceBdr};border-radius:var(--r-lg)"
+      data-resolved="true" id="gs-supervisorCard">
+      <div style="width:42px;height:42px;border-radius:50%;background:${sourceBdr};
+        display:flex;align-items:center;justify-content:center;
+        font-family:'Nunito',sans-serif;font-size:0.9rem;font-weight:800;
+        color:#fff;flex-shrink:0">${initials}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-family:'Nunito',sans-serif;font-size:0.7rem;font-weight:800;
+          color:${sourceTxt};text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px">
+          ${checkIcon} ${sourceLabel}
+        </div>
+        <div style="font-family:'Nunito',sans-serif;font-size:0.95rem;font-weight:800;
+          color:var(--lm-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+          ${user.displayName}
+        </div>
+        <div style="font-size:0.78rem;color:var(--ink-mid);margin-top:1px">
+          ${user.email}${user.jobTitle ? ' · ' + user.jobTitle : ''}${user.department ? ' · ' + user.department : ''}
+        </div>
+      </div>
+      <div style="flex-shrink:0;text-align:right">
+        <div style="font-size:0.7rem;color:${sourceTxt};font-weight:700;margin-bottom:6px;max-width:160px;line-height:1.4">
+          All submission notifications will be sent to this address
+        </div>
+        <button class="btn btn-outline btn-sm"
+          style="font-size:0.73rem;border-color:${sourceBdr};color:${sourceTxt}"
+          onclick="gsClearSupervisor()">✎ Change</button>
+      </div>
+    </div>`;
+
+  gsShowSupervisorCard(html, true);
+  toast(`Supervisor confirmed: ${user.displayName}`, 'success');
+}
+
+// Render an error / not-found / warning card
+function gsSupervisorCardHtml(user, state, message) {
+  const cfg = {
+    'error':     { bg:'var(--lm-coral-pale)',  bdr:'var(--lm-coral)',      txt:'var(--lm-coral-dark)',  icon:'✕' },
+    'not-found': { bg:'var(--lm-yellow-pale)', bdr:'var(--lm-yellow-dark)',txt:'var(--lm-yellow-dark)', icon:'⚠' },
+    'mismatch':  { bg:'var(--lm-yellow-pale)', bdr:'var(--lm-yellow-dark)',txt:'var(--lm-yellow-dark)', icon:'⚠' },
+  }[state] || { bg:'var(--warm-grey-1)', bdr:'var(--warm-grey-3)', txt:'var(--ink-light)', icon:'ℹ' };
+  return `
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:12px 16px;
+      background:${cfg.bg};border:2px solid ${cfg.bdr};border-radius:var(--r-lg)">
+      <span style="font-size:1.1rem;flex-shrink:0;margin-top:1px">${cfg.icon}</span>
+      <div style="font-size:0.82rem;font-weight:600;color:${cfg.txt};line-height:1.5">${message}</div>
+    </div>`;
+}
+
+function gsShowSupervisorCard(html, isResolved) {
+  const card = document.getElementById('gs-supervisorCard');
+  if (!card) return;
+  card.style.display = '';
+  card.innerHTML = html;
+  if (isResolved) card.dataset.resolved = 'true';
+}
+
+function gsHideSupervisorCard() {
+  const card = document.getElementById('gs-supervisorCard');
+  if (card) { card.style.display = 'none'; card.innerHTML = ''; card.dataset.resolved = ''; }
+}
+
+function gsClearSupervisor() {
+  M365.supervisorUser = null;
+  document.getElementById('gs-supervisorName').value  = '';
+  document.getElementById('gs-supervisorEmail').value = '';
+  gsHideSupervisorCard();
+  document.getElementById('gs-supervisorEmail').focus();
+}
+
+// Hook into the main DOMContentLoaded / M365 auth completion
+// so the goals fields auto-fill once identity is resolved
+const _origShowUserProfile = showUserProfile;
+function showUserProfile(user) {
+  _origShowUserProfile(user);
+  // Also fill goals-section employee name
+  const nameEl = document.getElementById('gs-employeeName');
+  if (nameEl && user?.displayName &&
+      (nameEl.value === '' || nameEl.value === 'Illustrative Postholder')) {
+    nameEl.value = user.displayName;
+  }
+}
+
+const _origShowSupervisorProfile = showSupervisorProfile;
+function showSupervisorProfile(supervisor) {
+  _origShowSupervisorProfile(supervisor);
+  // Also propagate to goals section
+  if (supervisor) {
+    const nameEl  = document.getElementById('gs-supervisorName');
+    const emailEl = document.getElementById('gs-supervisorEmail');
+    if (nameEl  && !nameEl.value)  nameEl.value  = supervisor.displayName;
+    if (emailEl && !emailEl.value) emailEl.value = supervisor.email;
+    gsPopulateSupervisorCard(supervisor, 'tenant');
+  }
+}
+</script>
+</body>
+</html>
